@@ -1,0 +1,378 @@
+import os, random, math
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+F = BASE + '/fonts/'
+K = BASE + '/sv/kit/2026-12-10/para-o-vini/'
+L = BASE + '/logos/'
+OUT = BASE + '/out/'
+os.makedirs(OUT, exist_ok=True)
+S = 2
+W, H = 1080 * S, 1920 * S
+
+INK = (20, 16, 26)
+PURPLE = (74, 28, 140)
+GOLD = (176, 132, 52)
+GOLD_L = (233, 196, 106)
+PAPER = (243, 238, 226)
+GREY = (92, 86, 98)
+
+
+def font(name, size, var=None):
+    f = ImageFont.truetype(F + name, int(size * S))
+    if var:
+        f.set_variation_by_name(var)
+    return f
+
+def blackletter(sz): return font('UnifrakturMaguntia-Book.ttf', sz)
+def head(sz, v='Black'): return font('PlayfairDisplay[wght].ttf', sz, v)
+def headi(sz, v='Bold'):
+    m = {'Regular': 'Italic', 'Bold': 'Bold Italic', 'SemiBold': 'SemiBold Italic', 'Medium': 'Medium Italic'}
+    return font('PlayfairDisplay-Italic[wght].ttf', sz, m.get(v, v))
+def cond(sz, v='Bold'): return font('Oswald[wght].ttf', sz, v)
+def body(sz, v='Regular'): return font('LibreCaslonText[wght].ttf', sz, v)
+
+
+def p(v):
+    return int(v * S)
+
+
+def tw(d, t, f):
+    b = d.textbbox((0, 0), t, font=f)
+    return b[2] - b[0]
+
+
+def ctext(d, cx, y, t, f, fill, track=0):
+    if track:
+        widths = [tw(d, ch, f) for ch in t]
+        total = sum(widths) + p(track) * (len(t) - 1)
+        x = cx - total / 2
+        for ch, w_ in zip(t, widths):
+            d.text((x, y), ch, font=f, fill=fill)
+            x += w_ + p(track)
+    else:
+        b = d.textbbox((0, 0), t, font=f)
+        d.text((cx - (b[2] - b[0]) / 2 - b[0], y), t, font=f, fill=fill)
+
+
+def wrap(d, t, f, maxw):
+    words, lines, cur = t.split(), [], ''
+    for w_ in words:
+        test = (cur + ' ' + w_).strip()
+        if tw(d, test, f) <= maxw:
+            cur = test
+        else:
+            lines.append(cur)
+            cur = w_
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def para(d, x, y, t, f, fill, maxw, lh, justify=False):
+    lines = wrap(d, t, f, maxw)
+    for i, ln in enumerate(lines):
+        words = ln.split()
+        if justify and i < len(lines) - 1 and len(words) > 1:
+            gap = (maxw - sum(tw(d, w_, f) for w_ in words)) / (len(words) - 1)
+            xx = x
+            for w_ in words:
+                d.text((xx, y), w_, font=f, fill=fill)
+                xx += tw(d, w_, f) + gap
+        else:
+            d.text((x, y), ln, font=f, fill=fill)
+        y += lh
+    return y
+
+
+def fit(img, h=None, w=None):
+    im = img.copy()
+    if h:
+        im = im.resize((int(im.width * h / im.height), int(h)), Image.LANCZOS)
+    elif w:
+        im = im.resize((int(w), int(im.height * w / im.width)), Image.LANCZOS)
+    return im
+
+
+def trim(im):
+    bb = im.getchannel('A').getbbox()
+    return im.crop(bb) if bb else im
+
+
+# ---------- assets ----------
+LOGO_G = trim(Image.open(L + 'global_pro_es.png').convert('RGBA'))
+LOGO_U = trim(Image.open(L + 'public_images_ulisses_tv_logo.png').convert('RGBA'))
+LOGO_FC = trim(Image.open(L + 'public_images_matchday_fc27.png').convert('RGBA'))
+TROF = trim(Image.open(K + 'escalacao-final/escudos/trofeu-division-pro-glow.png').convert('RGBA'))
+ESC = {k: trim(Image.open(K + f'caminho-final/escudos/escudo-{k}-original-512.png').convert('RGBA'))
+       for k in ['maquina', 'mdb', 'bronx', 'gremio', 'vikings']}
+CARD_MAQ = trim(Image.open(K + 'escalacao-final/cards/maquina/LORDCHRIS_-.png').convert('RGBA'))
+CARD_MDB = trim(Image.open(K + 'escalacao-final/cards/mdb/MDB_jonatas.png').convert('RGBA'))
+
+
+def background(seed, hue_shift=0):
+    random.seed(seed)
+    bg = Image.new('RGB', (W, H))
+    d = ImageDraw.Draw(bg)
+    top = (32 + hue_shift, 12, 62)
+    bot = (8, 5, 18)
+    for y in range(H):
+        t = y / H
+        c = tuple(int(top[i] * (1 - t) + bot[i] * t) for i in range(3))
+        d.line([(0, y), (W, y)], fill=c)
+    bg = bg.convert('RGBA')
+    # grid
+    g = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(g)
+    step = p(60)
+    pass
+    bg.alpha_composite(g)
+    # (Cal7 10/12 02:19: anel removido; o fundo em movimento vem da rotativa no render)
+    return bg
+
+
+def header(img, top=True, fc_on=True):
+    d = ImageDraw.Draw(img)
+    g = fit(LOGO_G, h=p(64))
+    u = fit(LOGO_U, h=p(96))
+    gap = p(36)
+    total = g.width + gap * 2 + p(3) + u.width
+    x0 = (W - total) // 2
+    cy = p(100)
+    lx = x0 + g.width + gap
+    if top:
+        img.alpha_composite(g, (x0, cy - g.height // 2))
+        d.rectangle([lx, cy - p(42), lx + p(3) - 1, cy + p(42)], fill=GOLD_L)
+        img.alpha_composite(u, (lx + p(3) + gap, cy - u.height // 2))
+    if fc_on:
+        fc = fit(LOGO_FC, h=p(26))
+        img.alpha_composite(fc, (W - p(60) - fc.width, p(1640)))
+
+
+PX0, PY0, PX1, PY1 = p(64), p(196), W - p(64), p(1612)
+
+
+def paper():
+    w, h = PX1 - PX0, PY1 - PY0
+    pp = Image.new('RGBA', (w, h), PAPER + (255,))
+    # grain
+    noise = Image.effect_noise((w // 2, h // 2), 18).resize((w, h)).convert('L')
+    tint = Image.new('RGBA', (w, h), (120, 100, 70, 0))
+    tint.putalpha(noise.point(lambda v: max(0, v - 118) // 3))
+    pp.alpha_composite(tint)
+    # soft vignette on paper edges
+    vig = Image.new('L', (w, h), 0)
+    vd = ImageDraw.Draw(vig)
+    vd.rectangle([p(30), p(30), w - p(30), h - p(30)], fill=255)
+    vig = vig.filter(ImageFilter.GaussianBlur(p(40)))
+    edge = Image.new('RGBA', (w, h), (190, 175, 145, 0))
+    edge.putalpha(ImageChops.invert(vig).point(lambda v: v // 3))
+    pp.alpha_composite(edge)
+    # horizontal fold
+    fd = ImageDraw.Draw(pp)
+    fy = h // 2 + p(40)
+    # (Lia OLHAR 10/12: linha da dobra removida, parecia defeito)
+    return pp
+
+
+def place_paper(img, pp):
+    sh = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sh)
+    sd.rectangle([PX0 + p(6), PY0 + p(18), PX1 + p(6), PY1 + p(26)], fill=(0, 0, 0, 190))
+    img.alpha_composite(sh.filter(ImageFilter.GaussianBlur(p(22))))
+    img.alpha_composite(pp, (PX0, PY0))
+
+
+def masthead(d, w, kicker_right):
+    cx = w // 2
+    ctext(d, cx, p(30), 'O JORNAL DA GLOBAL PRO ESPORTS', cond(17, 'Medium'), GREY, track=4)
+    ctext(d, cx, p(52), 'Arquibancada Global', blackletter(86), INK)
+    y = p(162)
+    d.line([(p(36), y), (w - p(36), y)], fill=INK, width=p(3))
+    d.line([(p(36), y + p(7)), (w - p(36), y + p(7))], fill=INK, width=S)
+    f = cond(17, 'Medium')
+    d.text((p(40), y + p(16)), 'EDIÇÃO DO DIA DA FINAL', font=f, fill=INK)
+    t = 'CADERNO DIVISION PRO'
+    ctext(d, cx, y + p(16), t, f, PURPLE)
+    d.text((w - p(40) - tw(d, kicker_right, f), y + p(16)), kicker_right, font=f, fill=INK)
+    y2 = y + p(48)
+    d.line([(p(36), y2), (w - p(36), y2)], fill=INK, width=S)
+    return y2
+
+
+def kicker(d, x, y, t, color=PURPLE):
+    f = cond(22, 'SemiBold')
+    wd = tw(d, t, f)
+    d.rectangle([x, y, x + wd + p(28), y + p(40)], fill=color)
+    d.text((x + p(14), y + p(3)), t, font=f, fill=(250, 246, 236))
+    return y + p(40)
+
+
+def photo_panel(w, h, seed=1):
+    """dark purple 'printed photo' panel with halftone texture"""
+    ph = Image.new('RGBA', (w, h))
+    d = ImageDraw.Draw(ph)
+    for y in range(h):
+        t = y / h
+        c = (int(46 * (1 - t) + 12 * t), int(18 * (1 - t) + 7 * t), int(84 * (1 - t) + 26 * t), 255)
+        d.line([(0, y), (w, y)], fill=c)
+    # center light
+    lt = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(lt)
+    ld.ellipse([w * 0.2, -h * 0.2, w * 0.8, h * 0.9], fill=(150, 90, 230, 70))
+    ph.alpha_composite(lt.filter(ImageFilter.GaussianBlur(p(60))))
+    # halftone dots
+    ht = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(ht)
+    stp = p(9)
+    for yy in range(0, h, stp):
+        for xx in range((yy // stp % 2) * stp // 2, w, stp):
+            hd.ellipse([xx, yy, xx + p(2), yy + p(2)], fill=(0, 0, 0, 55))
+    ph.alpha_composite(ht)
+    # thin grid (overlay, blended)
+    go = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(go)
+    for x in range(0, w, p(40)):
+        gd.line([(x, 0), (x, h)], fill=(200, 170, 255, 18), width=S)
+    for y in range(0, h, p(40)):
+        gd.line([(0, y), (w, y)], fill=(200, 170, 255, 18), width=S)
+    ph.alpha_composite(go)
+    return ph
+
+
+def hline(ph, x0, y0, x1, y1, color):
+    o = Image.new('RGBA', ph.size, (0, 0, 0, 0))
+    ImageDraw.Draw(o).line([(x0, y0), (x1, y1)], fill=color, width=S)
+    ph.alpha_composite(o)
+
+
+def ordinal(d, cx, y, num, f, fill, sup_f):
+    nw = tw(d, num, f)
+    sw = tw(d, 'o', sup_f)
+    total = nw + p(4) + sw
+    x = cx - total / 2
+    b = d.textbbox((0, 0), num, font=f)
+    d.text((x - b[0], y), num, font=f, fill=fill)
+    top = y + b[1]
+    sx = x + nw + p(4)
+    sb = d.textbbox((0, 0), 'o', font=sup_f)
+    d.text((sx - sb[0], top - sb[1]), 'o', font=sup_f, fill=fill)
+    uy = top + (sb[3] - sb[1]) + p(5)
+    d.rectangle([sx, uy, sx + sw, uy + p(5)], fill=fill)
+
+
+def glow_paste(img, im, xy, color=(233, 196, 106), rad=22, alpha=120):
+    g = Image.new('RGBA', im.size, color + (0,))
+    g.putalpha(im.getchannel('A').point(lambda v: v * alpha // 255))
+    pad = p(rad * 2)
+    gg = Image.new('RGBA', (im.width + pad * 2, im.height + pad * 2), (0, 0, 0, 0))
+    gg.alpha_composite(g, (pad, pad))
+    gg = gg.filter(ImageFilter.GaussianBlur(p(rad)))
+    img.alpha_composite(gg, (xy[0] - pad, xy[1] - pad))
+    img.alpha_composite(im, xy)
+
+
+def photo_frame(pp, ph, x, y, caption):
+    d = ImageDraw.Draw(pp)
+    pp.alpha_composite(ph, (x, y))
+    d.rectangle([x, y, x + ph.width - 1, y + ph.height - 1], outline=INK, width=S)
+    d.text((x, y + ph.height + p(8)), caption, font=body(15, 'Regular'), fill=GREY)
+    return y + ph.height + p(34)
+
+
+def score_row(d, ph, cy, left, right, ls, rs, note, left_name, right_name, right_text=None):
+    w = ph.width
+    off = p(320)
+    e1 = fit(ESC[left], h=p(140))
+    glow_paste(ph, e1, (w // 2 - off - e1.width // 2, cy - p(30) - e1.height // 2), rad=16, alpha=90)
+    fn = cond(20, 'Medium')
+    ctext(d, w // 2 - off, cy + p(62), left_name, fn, (235, 228, 250), track=2)
+    if right:
+        e2 = fit(ESC[right], h=p(140))
+        glow_paste(ph, e2, (w // 2 + off - e2.width // 2, cy - p(30) - e2.height // 2), rad=16, alpha=90)
+        ctext(d, w // 2 + off, cy + p(62), right_name, fn, (235, 228, 250), track=2)
+    if right_text:
+        yy = cy - p(78)
+        for t_, f_, c_ in right_text:
+            ctext(d, w // 2 + off, yy, t_, f_, c_)
+            yy += p(58)
+    fs = cond(112, 'Bold')
+    sc = f'{ls}  ×  {rs}' if rs is not None else ls
+    ctext(d, w // 2, cy - p(100), sc, fs, (255, 255, 255))
+    ctext(d, w // 2, cy + p(50), note, headi(26, 'SemiBold'), GOLD_L)
+
+
+def columns(pp, d, y, cols, footer=True, reserve=0, fsz=23):
+    w = pp.width - reserve
+    m = p(40)
+    gap = p(36)
+    cw = (w - 2 * m - gap) // 2
+    ytop = y
+    yend = y
+    for i, (title, text, card) in enumerate(cols):
+        x = m + i * (cw + gap)
+        d.text((x, y), title, font=cond(26, 'Bold'), fill=PURPLE)
+        yy = y + p(42)
+        tx_w = cw
+        if card is not None:
+            c = fit(card, w=p(196))
+            pp.alpha_composite(c, (x + cw - c.width, yy + p(4)))
+            tx_w = cw - c.width - p(14)
+            card_h = c.height
+        yy = para(d, x, yy, text, body(fsz), INK, tx_w, p(fsz * 1.5))
+        yend = max(yend, yy, (yy if card is None else y + p(42) + card_h + p(10)))
+    d.line([(m + cw + gap // 2, ytop), (m + cw + gap // 2, yend)], fill=(150, 140, 130), width=S)
+    return yend
+
+
+def foot(pp, d):
+    w, h = pp.size
+    y = h - p(64)
+    d.line([(p(36), y), (w - p(36), y)], fill=INK, width=S)
+    ctext(d, w // 2, y + p(14), 'Leia na Arquibancada Global  ·  globalproesports.com', headi(21, 'SemiBold'), INK)
+
+
+def headline(d, w, y, text, sz, lh):
+    while max(tw(d, ln, head(sz)) for ln in text) > w - p(90):
+        sz -= 2
+        lh -= 2
+    f = head(sz)
+    for ln in text:
+        ctext(d, w // 2, y, ln, f, INK)
+        y += p(lh)
+    return y
+
+def panel_ligas(w):
+    ph = photo_panel(w, p(470))
+    d = ImageDraw.Draw(ph)
+    for side, key, pos, pts, vit, nm in [(-1, 'maquina', '4º', '42 PONTOS', '13 vitórias em 22 jogos', 'MÁQUINA ESPORTS'),
+                                         (1, 'mdb', '6º', '33 PONTOS', '9 vitórias em 22 jogos', 'MDB TEAM ES')]:
+        cx = w // 2 + side * w // 4
+        e = fit(ESC[key], h=p(170))
+        glow_paste(ph, e, (cx - e.width // 2, p(34)), rad=16, alpha=90)
+        ordinal(d, cx, p(196), pos[0], cond(104, 'Bold'), (255, 255, 255), cond(44, 'Bold'))
+        ctext(d, cx, p(352), pts, cond(28, 'SemiBold'), GOLD_L, track=3)
+        ctext(d, cx, p(396), vit, headi(22, 'Regular'), (225, 215, 245))
+    hline(ph, w // 2, p(40), w // 2, ph.height - p(40), (233, 196, 106, 120))
+    return ph
+
+
+def panel_quartas(w):
+    ph = photo_panel(w, p(540))
+    d = ImageDraw.Draw(ph)
+    score_row(d, ph, p(140), 'maquina', 'bronx', '0', '0', 'nos pênaltis', 'MÁQUINA', 'THE BRONX')
+    hline(ph, p(60), ph.height // 2, w - p(60), ph.height // 2, (233, 196, 106, 110))
+    score_row(d, ph, p(410), 'mdb', 'gremio', '3', '1', 'no agregado', 'MDB TEAM', 'GRÊMIO')
+    return ph
+
+
+def panel_semis(w):
+    ph = photo_panel(w, p(540))
+    d = ImageDraw.Draw(ph)
+    rt = [('IDA  3 × 0', cond(34, 'SemiBold'), (255, 255, 255)),
+          ('VOLTA  3 × 0', cond(34, 'SemiBold'), (255, 255, 255))]
+    score_row(d, ph, p(140), 'maquina', None, '6 × 0', None, 'no agregado', 'MÁQUINA', None, right_text=rt)
+    hline(ph, p(60), ph.height // 2, w - p(60), ph.height // 2, (233, 196, 106, 110))
+    score_row(d, ph, p(410), 'mdb', 'vikings', '2', '0', 'no agregado', 'MDB TEAM', 'VIKINGS')
+    return ph
+
