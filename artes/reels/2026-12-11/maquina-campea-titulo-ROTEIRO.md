@@ -16,3 +16,5 @@ Roteirista/editor: Vini · arte: Lia · pedido: Cal7 via Conteúdo (m17969945000
 **Dados (do site):** final Máquina 1×0 MDB Team es (ida, 10/12 22h10) e MDB 0×0 Máquina (volta, 22h40), agregado 1×0. Nada de 3º/4º lugar. Sem nome do adversário da semi.
 **Clima de trilha (para o Cal7 escolher):** trap/eletrônico de final, subindo no levantar do troféu.
 **Fonte do lance:** C:\Users\erics\Downloads\lives\2026-12-10\parte-000.mkv (só no PC do Cal7) → precisa estar em Dropbox /Agencia Global/lives/2026-12-10/. Tempo exato achado pela transcrição (faster-whisper) e pico de áudio do narrador.
+
+**Olhar da Lia (11/12, aplicado):** 1) telão "CAMPEÃ · DIVISION PRO 2026" do C01 some com fade de 0,3 s a partir de 2,6 s (quando "CAMPEÃ!" entra), fundo preenchido sem o telão; 2) selo EA SPORTS FC27 pequeno no canto superior direito na cerimônia e no fecho. Script: partes-maquina-titulo/render_cerimonia.py. Quadros: partes-maquina-titulo/quadros-v2/.
