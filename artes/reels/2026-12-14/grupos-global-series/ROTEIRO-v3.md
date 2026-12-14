@@ -12,3 +12,7 @@ Flow (Google) não estava acessível nesta rodada (sem navegador): entrada feita
 26,3–28,1 s · VEM PRA GLOBAL · Realização Global Pro Esports | Apoio Ulisses TV.
 Trilha (sugestão de clima, o Cal7 decide): abertura com crescendo eletrônico/orquestral de final, batida entrando no corte do Grupo A.
 1080x1920, 30 fps, 28,1 s, ~7,3 Mbps, SEM música (sem faixa inédita na pasta trilhas).
+
+## Variante v3-FLOW (reels-grupos-global-series-v3-flow-1080x1920.mp4)
+Mesma estrutura, mas 0–7,5 s usa a abertura gerada no Flow que o Conteúdo subiu (flow/abertura-flow-estadio-trofeu-720x1280.mp4), ampliada para 1080x1920, com o mesmo texto 5,7–7,5 s, logos no topo e flash. 28,1 s, ~7,7 Mbps.
+Atenção na v3-FLOW: (1) a taça do Flow é genérica, NÃO é o troféu da Global Series; (2) os telões do fundo têm letras embaralhadas ("CHAMPIONS..."), coisa de IA; (3) origem 720p ampliada; (4) os fogos passam por trás das logos do topo.
