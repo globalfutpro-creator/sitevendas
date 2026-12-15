@@ -1,0 +1,5 @@
+CENAS DO OBS · 15/12/2026 (tela 1920x1080)
+CENA 1 · JOGOS DE HOJE, sem câmera: Fontes > + > Imagem > CENA-1...1920x1080.png. Ocupa a tela toda.
+CENA 2 · NARRADOR: Imagem CENA-2...1920x1080.png POR CIMA e a câmera POR BAIXO na lista de fontes.
+Câmera (Ctrl+E na fonte): Posição X 60, Y 190 · Caixa delimitadora 1184 x 666, tipo "Dimensionar para os limites externos", com "Cortar para a caixa delimitadora" ligado, se aparecer.
+Versão 3840x2160: só se a tela do OBS for 4K (dobre os números da câmera).
