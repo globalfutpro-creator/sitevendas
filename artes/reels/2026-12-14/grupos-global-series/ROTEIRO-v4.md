@@ -10,3 +10,4 @@ Som: SEM música (o Cal7 põe no Instagram). Só efeitos: subida no escurecer, o
 Trilha (clima sugerido): orquestral crescendo até 7 s, eletrônico/trap entrando no "bum".
 Arquivos: 4K 2160x3840 e 1080x1920, 24 fps (o mesmo da abertura, para não tremer), 28,5 s. A abertura é 720p ampliada; o resto é 4K nativo.
 Refazer: render_v4.py + som_v4.py.
+Variante v4-sem-eleven: igual, com o Grupo B só com MORRO ALTO FC, NEXUS SAF e Skullptor (caso a saída do Eleven Stars FP se confirme). Render com SEM_ELEVEN=1.

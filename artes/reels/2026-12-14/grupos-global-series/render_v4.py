@@ -20,6 +20,8 @@ GR = [('A', (255, 196, 60), [('A-death-es', 'Death es'), ('A-mvl-es', 'MVL ES'),
       ('B', (40, 220, 255), [('B-eleven-stars-fp', 'Eleven Stars FP'), ('B-morro-alto-fc', 'MORRO ALTO FC'), ('B-nexus-saf', 'NEXUS SAF'), ('B-skullptor', 'Skullptor')]),
       ('C', (255, 70, 190), [('C-kv-es', 'KV ES'), ('C-kv-varzelona', 'KV VARZELONA'), ('C-onze21', 'Onze21'), ('C-spartacus-es', 'SPARTACUS ES')])]
 
+if os.environ.get('SEM_ELEVEN'): GR[1][2].pop(0)  # variante sem Eleven Stars FP (Grupo B com 3)
+
 def cl(x): return max(0., min(1., x))
 def ease(x): return 1 - (1 - cl(x)) ** 3
 def back(x):
@@ -123,7 +125,7 @@ def frame(t):
         put(img, txt(g, 'Black', 220, col, col, 30), 540, 435, 1 + 1.3 * sl, a)
         for j, (k, n) in enumerate(tm):
             p = (lt - .3 - j * .2) / .36
-            if p > 0: put(img, card(k, n, col), (285, 795)[j % 2], (790, 1285)[j // 2] + (1 - ease(p)) * 160, (.55 + .45 * back(p)) * (1 + .012 * math.sin(lt * 3 + j)), ease(p))
+            if p > 0: put(img, card(k, n, col), 540 if len(tm) == 3 and j == 2 else (285, 795)[j % 2], (790, 1285)[j // 2] + (1 - ease(p)) * 160, (.55 + .45 * back(p)) * (1 + .012 * math.sin(lt * 3 + j)), ease(p))
         put(img, txt('OS GRUPOS DA GLOBAL SERIES', 'ExtraBold', 46, WHITE), 540, 1590, 1, ease((lt - 1.1) / .35))
     elif t < S_M[1]:
         col = (230, 30, 50); lt = t - S_M[0]; img = bg(t, col); a = ease(lt / .25); sl = 1 - ease(lt / .3)
