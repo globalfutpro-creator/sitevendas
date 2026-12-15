@@ -8,7 +8,7 @@ J=[dict(h='22h10',a='CABULOSO',b='VALHALLA',A='CABULOSO ES',B='VALHALLA CLUB',la
    dict(h='23h40',a='NEXUS SAF',b='MORRO ALTO',A='NEXUS SAF',B='MORRO ALTO FC',la='nexus',lb='morro',c='g',tag='DEPOIS DO 1 × 1, QUEM LEVA?',sub='GLOBAL SERIES · GRUPO B')]
 TR={'s':'trophy_semi','g':'trophy'}; NM={'s':'SEMI-PRO','g':'GLOBAL SERIES'}; FULL={'s':'DIVISION SEMI-PRO','g':'GLOBAL SERIES'}
 img=lambda n,st='',cl='':f'<img class="{cl}" src="file://{D}a/x_{n}.png" style="{st}">'
-CSS=f'''@font-face{{font-family:An;src:url(file://{D}f/Anton.ttf)}}@font-face{{font-family:Mo;src:url(file://{D}f/Montserrat.ttf);font-weight:100 900}}@font-face{{font-family:Se;src:url(file://{D}f/Serif.ttf);font-style:italic;font-weight:200 900}}
+CSS=f'''@font-face{{font-family:Bk;src:url(file://{D}f/BarlowCondensed-BlackItalic.ttf)}}@font-face{{font-family:An;src:url(file://{D}f/Anton.ttf)}}@font-face{{font-family:Mo;src:url(file://{D}f/Montserrat.ttf);font-weight:100 900}}@font-face{{font-family:Se;src:url(file://{D}f/Serif.ttf);font-style:italic;font-weight:200 900}}
 *{{box-sizing:border-box;margin:0;padding:0}}body{{font-family:Mo;color:#fff;overflow:hidden;position:relative;background:#1a0730}}
 .abs{{position:absolute}}.bg{{position:absolute;inset:0;width:100%;height:100%}}
 .s{{--c:#c9b8ff;--c1:#efe9ff;--c2:#a48ff0;--bd:#9f8be0}}.g{{--c:#f5cb62;--c1:#fff0bd;--c2:#dfa53a;--bd:#d9a544}}
@@ -56,9 +56,9 @@ def thumb():
 <div class="abs ct" style="left:880px;width:400px;top:{y+110}px;font-weight:800;font-size:15px;letter-spacing:.1em;color:var(--c)">{j['sub']}</div></div>'''
     return W,H,f'''{bg(W,H,600)}<div class="abs" style="inset:22px;border:1.5px solid rgba(255,255,255,.16);border-radius:20px"></div>{topo(66,58,56)}{r}
 <div class="live abs" style="left:58px;top:150px;width:482px;height:52px;font-size:23px;letter-spacing:.08em;gap:12px"><i class="dot" style="width:14px;height:14px"></i>AO VIVO · TER 15/12 · 22H</div>
-<div class="abs" style="left:58px;top:216px;font-family:Se;font-style:italic;font-size:43px;color:#f5cb62;white-space:nowrap">Última rodada da Semi-Pro</div>
+<div class="abs ct" style="left:62px;top:214px;width:188px;height:56px;transform:skewX(-12deg);background:linear-gradient(180deg,#fff,#b9b6da)"><span style="font-family:Bk;font-size:47px;line-height:1;color:#1d0a35;transform:skewX(12deg);white-space:nowrap">SEMI-PRO</span></div><div class="abs ct" style="left:258px;top:214px;width:278px;height:56px;transform:skewX(-12deg);background:linear-gradient(180deg,#ffe9a6,#e0a02c)"><span style="font-family:Bk;font-size:47px;line-height:1;color:#1d0a35;transform:skewX(12deg);white-space:nowrap">GLOBAL SERIES</span></div>
 <div class="an gold abs" style="left:56px;top:278px;font-size:212px;line-height:.86;height:190px">MATCH</div><div class="an gold abs" style="left:56px;top:462px;font-size:212px;line-height:.86;height:190px">DAY</div>
-{img('trophy_semi','left:362px;top:514px;height:132px','abs')}{img('trophy','left:464px;top:514px;height:132px','abs')}
+{img('trophy_semi','left:356px;top:490px;height:154px','abs')}{img('trophy','left:446px;top:478px;height:168px','abs')}
 <div class="abs" style="left:58px;top:676px;font-weight:800;font-size:18px;letter-spacing:.17em;color:#d9c9ff">4 JOGOS · 2 CAMPEONATOS</div>
 {jose(58,716,118,42)%img('selo-fc27','height:34px;align-self:flex-start')}'''
 def feed():
