@@ -15,3 +15,6 @@
 | 83,3–85,8 | Fecho | VEM PRA GLOBAL · Realização Global Pro Esports · Apoio Ulisses TV | |
 
 **Música:** nenhuma no arquivo; o Cal7 coloca a dele (15 a 20% de volume). **Refazer:** `fonte/render7.py`.
+
+## Versão com banner entre os jogos (Cal7, 16/12 13h36) · 89,9 s · ESTA VALE
+Banner animado de 2 s antes de cada jogo: **3,7 s** Jogo 1, Division Semi-Pro, Vibe Esports × Clube Armenio; **41,1 s** Jogo 2, Global Series, Death ES × Vasco Esports. O resto do corte e a narração não mudaram. Sem música. Arquivos: `reels-7-gols-banners-*.mp4`. Refazer: `fonte/render7b.py`.
