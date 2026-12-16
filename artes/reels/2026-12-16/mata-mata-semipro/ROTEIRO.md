@@ -20,3 +20,20 @@
 **Música:** nenhuma no arquivo; o Cal7 põe a dele. Clima sugerido: trap/eletrônico de final, com a batida entrando aos 3,0 s.
 **Não usar:** raios, confete, silhueta ou boneco, Ressaca, 3º/4º lugar, data de semifinal ou final (o site ainda não tem).
 **Observação:** 17 gols e 11 assistências são do bloco "Líderes do campeonato". O card de cada jogador mostra outros totais (21 gols e 23 assistências); não misturar os dois na mesma cena.
+
+## Como ficou a montagem (16/12, versão para o olhar da Lia) · 34,2 s
+| Tempo | Cena |
+|---|---|
+| 0,0–3,0 | Gol real da virada do Vibe (14/12), rede em câmera lenta · 20 COMEÇARAM. SÓ 8 FICARAM. · uma linha de luz abre a tela ao meio |
+| 3,0–5,7 | A chave acende de baixo para cima com os 8 escudos · MATA-MATA · DIVISION SEMI-PRO · a câmera mergulha no painel |
+| 5,7–9,0 | Vibe × Valhalla: cards AndreXD090 e TTK-Leo_Erick, escudos grandes |
+| 9,0–11,6 | wDONNATI · 11 assistências (escudo do Vibe: ele não tem foto no site) |
+| 11,6–14,9 | Evolution × Cabuloso: cards JayKauZz e wFerreira_CRF |
+| 14,9–18,3 | Card grande do JayKauZz, que gira e vira 17 GOLS (21 do card e 17 da Semi-Pro nunca juntos) |
+| 18,3–21,4 | Connect × Clube Armenio: cards zKratosTheSatxn e lBugado |
+| 21,4–24,5 | JOGA10 × Criciuma: cards Dieguinho01_ e luccaisgod |
+| 24,5–27,6 | Chave completa, semifinal e final a definir |
+| 27,6–34,2 | A câmera sobe até o troféu · QUINTA, 17/12 · 22H10 (ida 22h10, volta 22h40) · QUEM LEVA? COMENTA · VEM PRA GLOBAL, Realização e Apoio |
+
+**Dados:** reconferidos no site em 16/12 às 12h55 (classificação, líderes, partidas 2934 a 2941).
+**Som:** narração e torcida reais da live, mais impactos de edição. Sem música.
