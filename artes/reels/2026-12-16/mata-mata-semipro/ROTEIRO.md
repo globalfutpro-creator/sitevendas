@@ -37,3 +37,6 @@
 
 **Dados:** reconferidos no site em 16/12 às 12h55 (classificação, líderes, partidas 2934 a 2941).
 **Som:** narração e torcida reais da live, mais impactos de edição. Sem música.
+
+## Versão final (16/12)
+Seis ajustes do olhar da Lia aplicados: cards no esquadro, 11 ASSISTÊNCIAS alinhado, linha de luz até o escudo da Evolution, MATA-MATA e 20 COMEÇARAM menores, chave centralizada e escudo claro do Criciuma. Site reconferido às 13h15, sem mudança.

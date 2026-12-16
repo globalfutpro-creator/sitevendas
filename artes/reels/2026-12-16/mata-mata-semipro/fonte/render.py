@@ -12,6 +12,7 @@ tB,tD1,tW,tD2,tJ,tD3,tD4,tC,tF,T=3.0,5.7,9.0,11.6,14.9,18.3,21.4,24.5,27.6,34.2
 cl=lambda x:max(0.,min(1.,x)); eo=lambda x:1-(1-cl(x))**3; ei=lambda x:cl(x)**3
 def io(x): x=cl(x); return x*x*x*(x*(x*6-15)+10)
 def back(x): x=cl(x); c=1.4; return 1+(c+1)*(x-1)**3+c*(x-1)**2
+ES=lambda n:'criciuma-claro' if n=='criciuma' else n                # versao clara (Lia, 16/12)
 def arr(im): return np.asarray(im.convert('RGBA'))
 def O(n): return Image.open(KT+n).convert('RGBA')
 def trim(im): return im.crop(im.getchannel('A').point(lambda v:255 if v>12 else 0).getbbox())
@@ -27,7 +28,7 @@ def letra(n,y0,y1):
         a=np.array(im); _,lb,st,_=cv2.connectedComponentsWithStats((a[...,3]>0).astype(np.uint8),connectivity=8); um=np.r_[False,(st[1:,1]<1800)|(st[1:,1]+st[1:,3]<1885)]; a[...,3][~(um[lb] if y1<2000 else ((lb>0)&~um[lb]))]=0; im=Image.fromarray(a)
     im=im.crop((0,y0,W,y1)); bb=im.getchannel('A').point(lambda v:255 if v>12 else 0).getbbox(); return arr(glow(im.crop(bb),(6,4,30),18,.75))
 @lru_cache(None)
-def esc(n,s,g=(235,240,255),f=.38): return arr(glow(fit(trim(O(f'04-escudo-{n}.png')),s,s),g,26,f))
+def esc(n,s,g=(235,240,255),f=.38): return arr(glow(fit(trim(O(f'04-escudo-{ES(n)}.png')),s,s),g,26,f))
 @lru_cache(None)
 def card(n,w): return arr(glow(fit(O(n),w,9999),(4,2,24),30,.8))
 @lru_cache(None)
@@ -56,7 +57,7 @@ PE=[('vibe','valhalla'),('evolution','cabuloso'),('connect','armenio'),('joga10'
 def painel(i):
     p=O(PN[i]).copy()
     for k,x in ((0,270),(1,690)):
-        e=trim(O(f'04-escudo-{PE[i][k]}.png')); e.thumbnail((310,330),Image.LANCZOS); p.alpha_composite(e,(x-e.width//2,300-e.height//2))
+        e=trim(O(f'04-escudo-{ES(PE[i][k])}.png')); e.thumbnail((310,330),Image.LANCZOS); p.alpha_composite(e,(x-e.width//2,300-e.height//2))
     d=ImageDraw.Draw(p); d.text((480,300),'×',font=font('s',50),fill=WHITE,anchor='mm'); return arr(p)
 def over(b,a,al=None):
     m=a[...,3:].astype(np.float32)/255
@@ -109,8 +110,8 @@ def gancho(t):
     if t>NET: fr=cv2.convertScaleAbs(fr,alpha=1,beta=70*math.exp(-(t-NET)*11))
     topo(fr)
     n='07-letra-20-comecaram.png'
-    d=t-.12; put(fr,letra(n,1600,1990),540-260*(1-eo(d/.3)),1440,cl(d/.15))
-    d=t-NET; put(fr,letra(n,1800,2230),540,1592,cl(d/.08),1.45-.45*eo(d/.22))
+    d=t-.12; put(fr,letra(n,1600,1990),540-260*(1-eo(d/.3)),1446,cl(d/.15),.92)
+    d=t-NET; put(fr,letra(n,1800,2230),540,1586,cl(d/.08),(1.45-.45*eo(d/.22))*.92)
     return fr
 def rede(fr,t):                                                    # a rede vira linha de luz e abre a tela
     d=t-(tB-.42)
@@ -125,12 +126,12 @@ def lin(fr,x,y0,y1,al,wd=5):
 def chave(t):                                                      # cena 2: acende de baixo para cima
     d=t-tB; f,w0,w1,wp,bl=mundo(); dive=io((t-(tD1-.55))/.6); z=1.06-.06*eo(d/1.2)+1.5*dive; cx=540+(PX[0][0]-540)*dive; cy=2880+(PX[0][1]-2880)*dive
     a=cam(w0,cx,cy,z); b=cam(w1,cx,cy,z); y=(np.arange(H)-H/2)/(K*z)+cy; front=3860-1950*eo((d-.05)/1.5)
-    m=np.clip((y-front)/160,0,1).astype(np.float32)[:,None,None]; tm=np.clip((2545-y)/70,0,1).astype(np.float32)[:,None,None]*cl(1-dive*2)
+    m=np.clip((y-front)/160,0,1).astype(np.float32)[:,None,None]; tm=np.clip((2618-y)/16,0,1).astype(np.float32)[:,None,None]*cl(1-dive*2)
     fr=a*(1-m)+b*m; fr=(fr*(1-tm)+cam(f,cx,cy,z)*tm).astype(np.uint8)
     for k,i in enumerate((1,3,0,2)):
         q=d-.22-.16*k
         if q>0: put(fr,painel(i),540+(PX[i][0]-cx)*z,960+(PX[i][1]-cy)*z,cl(q/.1),z*(.6+.4*back(q/.32)),add=90*math.exp(-q*9))
-    q=d-.35; put(fr,letra('07-letra-mata-mata.png',1600,2240),540,505,cl(q/.12)*cl(1-dive*2.5),(1.3-.3*eo(q/.3))*.98+.01*d)
+    q=d-.35; put(fr,letra('07-letra-mata-mata.png',1600,2240),540,505,cl(q/.12)*cl(1-dive*2.5),(1.3-.3*eo(q/.3))*.88+.01*d)
     topo(fr); return fr
 # ---------- confrontos
 DU=[dict(x='05-duelo-vibe-x-valhalla',c=('andrexd090','ttk-leo-erick'),n=('VIBE ESPORTS','VALHALLA CLUB'),p=('1º na liga','8º na liga'),cor=AZ),
@@ -147,7 +148,7 @@ def duelo(i,t,t0,t1):
     for q,im,y in ((d-.05,a,396),(d-.15,b,504)): put(fr,im,540+300*(1-eo(q/.35)),y+dy*.6,cl(q/.15)*al,s)
     for k,sg in ((0,-1),(1,1)):
         q=d-.12-.1*k; x=540+sg*258; n=g['c'][k]; im=card('06a-card-jaykauzz.png' if n=='j' else f'extras-cards/card-{n}.png',524 if n=='j' else 490)
-        u=eo(q/.42); put(fr,im,x+sg*620*(1-u),942+dy+6*math.sin(t*1.6+k*2),cl(q/.1)*al,1+.012*d,add=70*math.exp(-max(0,q-.28)*9) if q>.28 else 0)
+        u=eo(q/.42); put(fr,im,x+sg*620*(1-u),942+dy+6*math.sin(t*1.6),cl(q/.1)*al,1+.012*d,add=70*math.exp(-max(0,q-.28)*9) if q>.28 else 0)
         q=d-.42-.1*k; put(fr,esc(PE[i][k],215),x,1435+dy,cl(q/.1)*al,.5+.5*back(q/.34))
         q=d-.55-.1*k; put(fr,txt(g['n'][k],'b',70,maxw=440),x,1592+dy,cl(q/.18)*al); put(fr,txt(g['p'][k],'s',40,PR),x,1655+dy,cl((q-.08)/.18)*al)
     q=d-.6; put(fr,txt('×','b',130),540,1430+dy,cl(q/.08)*al,1.8-.8*eo(q/.25))
@@ -158,7 +159,7 @@ def donnati(t):
     lin(fr,540,0,430*eo(d/.4),.55*al)
     q=d-.1; put(fr,esc('vibe',520,(150,90,255),.7),540,680+dy,cl(q/.12)*al,(.6+.4*back(q/.4))*(1+.015*d),abs(math.cos(math.pi*(1-eo(q/.5)))) if q<.5 else 1)
     q=d-.3; put(fr,txt('wDONNATI','b',170,maxw=980),540,1075+dy,cl(q/.15)*al,1.25-.25*eo(q/.25))
-    q=d-.42; put(fr,txt(conta(11,q),'b',330,prata=True),215,1330+dy,cl(q/.12)*al); put(fr,txt('ASSISTÊNCIAS','b',150,maxw=650),690,1380+dy,cl((q-.08)/.15)*al)
+    q=d-.42; put(fr,txt(conta(11,q),'b',330,prata=True),201,1330+dy,cl(q/.12)*al); put(fr,txt('ASSISTÊNCIAS','b',150,maxw=650),643,1409+dy,cl((q-.08)/.15)*al)
     q=d-.65; put(fr,txt('Líder de assistências da Semi-Pro · Vibe eSports','s',46,PR,maxw=960),540,1530+dy,cl(q/.2)*al)
     return fr
 def jay(t):
@@ -167,7 +168,7 @@ def jay(t):
     if u<.5:
         q=d-.08; put(fr,card('06a-card-jaykauzz.png',900),540,975+dy,cl(q/.1),(.8+.2*back(q/.38))*(1+.02*d),max(.02,sx),add=80*math.exp(-max(0,q-.2)*8) if q>.2 else 0)
     else:
-        k=d-V-.02; lin(fr,540,0,620,.5*al)
+        k=d-V-.02; lin(fr,540,0,405,.5*al)
         put(fr,esc('evolution',470,(150,90,255),.7),540,650+dy,al,1+.02*k,max(.02,sx))
         put(fr,txt('JayKauZz','b',170),540,1000+dy,al,1,max(.02,sx))
         put(fr,txt(conta(17,k+.15)+' GOLS','b',330,prata=True,maxw=960),540,1260+dy,cl(k/.1)*al,1.2-.2*eo(k/.25))
@@ -175,7 +176,7 @@ def jay(t):
     return fr
 @lru_cache(None)
 def chv():
-    im=O('extras-prontos/04-chave-completa-2160x3840.png'); t=im.crop((0,680,W,1010)); tr=O('08a-trofeu-semipro.png')
+    im=O('extras-prontos/04b-chave-completa-centrada-2160x3840.png'); t=im.crop((0,680,W,1010)); tr=O('08a-trofeu-semipro.png')
     b=im.crop((0,1080,W,2232)); tf=im.crop((700,2160,1460,3180))     # so o bloco da chave
     return arr(t),im
 def completa(t):
