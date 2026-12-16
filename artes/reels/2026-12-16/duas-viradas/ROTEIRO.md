@@ -16,5 +16,5 @@
 
 Cada gol: jogada → bola na rede → vinheta GOL com escudo → replay → comemoração com a gamertag.
 **Música:** nenhuma no arquivo. O Cal7 coloca a dele no Instagram (sugestão de volume: 15 a 20%, para não cobrir a narração).
-**Fora do corte:** gol 1 (Clube Armenio: o site não mostra autor), gol 4 (Vasco 0×1) e gol 7 (Vasco 2×2: a imagem da live corta antes de a bola entrar; o 2×2 aparece no placar final).
+**Fora do corte:** gol 1 (Clube Armenio: o site não mostra autor), gol 4 (Vasco 0×1) e gol 7 (Vasco 2×2). Os três entram na versão de 7 gols.
 **Refazer:** `fonte/render.py` (usa os cortes de `cortes/2026-12-14/`).
