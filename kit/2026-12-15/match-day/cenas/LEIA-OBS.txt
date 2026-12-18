@@ -1,8 +1,0 @@
-CENAS DO OBS · 15/12/2026 (tela 1920x1080)
-CENA 1 · JOGOS DE HOJE, sem câmera: Fontes > + > Imagem > CENA-1...1920x1080.png. Ocupa a tela toda.
-CENA 2B PEQUENA · NARRADOR, câmera PEQUENA à direita e Match Day grande à esquerda (USAR ESTA, pedido final de 15/12 18h33): Imagem CENA-2B-NARRADOR-camera-direita-pequena-1920x1080.png POR CIMA e a câmera POR BAIXO na lista de fontes.
-Câmera da CENA 2B PEQUENA (Ctrl+E na fonte): Posição X 1300, Y 190 · Caixa delimitadora 560 x 315, tipo "Dimensionar para os limites externos", com "Cortar para a caixa delimitadora" ligado, se aparecer. No OBS em 4K: X 2600, Y 380 · 1120 x 630.
-CENA 2B · NARRADOR, câmera GRANDE à direita (reserva): Imagem CENA-2B...1920x1080.png POR CIMA e a câmera POR BAIXO na lista de fontes.
-Câmera da CENA 2B (Ctrl+E na fonte): Posição X 676, Y 190 · Caixa delimitadora 1184 x 666, tipo "Dimensionar para os limites externos", com "Cortar para a caixa delimitadora" ligado, se aparecer.
-CENA 2 · NARRADOR, câmera à ESQUERDA (versão anterior, reserva): mesma montagem, câmera em Posição X 60, Y 190 · 1184 x 666.
-Versão 3840x2160: só se a tela do OBS for 4K (dobre os números da câmera).
