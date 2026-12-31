@@ -2,7 +2,7 @@ import subprocess, os, sys
 K4='4k' in sys.argv
 W,H,FPS=(2160,3840,30) if K4 else (1080,1920,30)
 TXT='txt4k/' if K4 else 'txt/'
-OUTF='retrospectiva_4k.mp4' if K4 else OUTF
+OUTF='retrospectiva_4k.mp4' if K4 else 'preview_draft.mp4'
 ENC=['-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-r',str(FPS),'-an']
 segs=[]
 def run(args):
