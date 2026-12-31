@@ -1,0 +1,537 @@
+{
+ "hook_old": [
+  {
+   "band": [
+    170,
+    520
+   ]
+  },
+  {
+   "t": "NOVEMBRO DE 2026",
+   "y": 300,
+   "size": 46,
+   "font": "Inter-SemiBold.otf",
+   "c": [
+    200,
+    190,
+    230
+   ]
+  },
+  {
+   "t": "Era assim.",
+   "y": 390,
+   "size": 96
+  }
+ ],
+ "cover": [
+  {
+   "t": "RETROSPECTIVA",
+   "y": 820,
+   "size": 104
+  },
+  {
+   "t": "2026",
+   "y": 1000,
+   "size": 230,
+   "gold": true
+  }
+ ],
+ "nov": [
+  {
+   "t": "Novembro.",
+   "y": 960,
+   "size": 120
+  }
+ ],
+ "antes": [
+  {
+   "band": [
+    1600,
+    1800
+   ]
+  },
+  {
+   "t": "ANTES",
+   "y": 1700,
+   "size": 64,
+   "font": "Inter-Bold.otf",
+   "c": [
+    190,
+    180,
+    210
+   ]
+  }
+ ],
+ "hoje": [
+  {
+   "band": [
+    1600,
+    1800
+   ]
+  },
+  {
+   "t": "HOJE",
+   "y": 1700,
+   "size": 64,
+   "gold": true
+  }
+ ],
+ "chegou": [
+  {
+   "band": [
+    1380,
+    1740
+   ]
+  },
+  {
+   "t": "A Global",
+   "y": 1500,
+   "size": 110
+  },
+  {
+   "t": "chegou pra ficar.",
+   "y": 1630,
+   "size": 96,
+   "gold": true
+  }
+ ],
+ "n_telas": [
+  {
+   "t": "179  →  615",
+   "y": 900,
+   "size": 150,
+   "gold": true
+  },
+  {
+   "t": "telas no site",
+   "y": 1060,
+   "size": 64,
+   "font": "Inter-SemiBold.otf"
+  }
+ ],
+ "n_upd": [
+  {
+   "t": "2.003",
+   "y": 880,
+   "size": 200,
+   "gold": true
+  },
+  {
+   "t": "atualizações em 50 dias",
+   "y": 1060,
+   "size": 60,
+   "font": "Inter-SemiBold.otf"
+  }
+ ],
+ "f1": [
+  {
+   "t": "Coach Pro",
+   "y": 960,
+   "size": 140,
+   "gold": true
+  }
+ ],
+ "f2": [
+  {
+   "t": "Raio-X",
+   "y": 960,
+   "size": 140,
+   "gold": true
+  }
+ ],
+ "f3": [
+  {
+   "t": "Arquibancada",
+   "y": 960,
+   "size": 130,
+   "gold": true
+  }
+ ],
+ "f4": [
+  {
+   "t": "Global Coin",
+   "y": 960,
+   "size": 140,
+   "gold": true
+  }
+ ],
+ "f5": [
+  {
+   "t": "X1",
+   "y": 960,
+   "size": 200,
+   "gold": true
+  }
+ ],
+ "c_insc": [
+  {
+   "t": "210",
+   "y": 860,
+   "size": 230,
+   "gold": true
+  },
+  {
+   "t": "inscrições",
+   "y": 1040,
+   "size": 70,
+   "font": "Inter-SemiBold.otf"
+  }
+ ],
+ "c_camp": [
+  {
+   "t": "13",
+   "y": 860,
+   "size": 230,
+   "gold": true
+  },
+  {
+   "t": "campeonatos encerrados",
+   "y": 1040,
+   "size": 64,
+   "font": "Inter-SemiBold.otf"
+  }
+ ],
+ "c_hall": [
+  {
+   "t": "9",
+   "y": 860,
+   "size": 250,
+   "gold": true
+  },
+  {
+   "t": "campeões no Hall da Fama",
+   "y": 1040,
+   "size": 62,
+   "font": "Inter-SemiBold.otf"
+  }
+ ],
+ "maior": [
+  {
+   "t": "A MAIOR",
+   "y": 820,
+   "size": 120
+  },
+  {
+   "t": "COMUNIDADE",
+   "y": 960,
+   "size": 120
+  },
+  {
+   "t": "DE CLUBS",
+   "y": 1100,
+   "size": 130,
+   "gold": true
+  }
+ ],
+ "milhoes": [
+  {
+   "t": "Milhões",
+   "y": 880,
+   "size": 170,
+   "gold": true
+  },
+  {
+   "t": "de pessoas alcançadas",
+   "y": 1040,
+   "size": 64,
+   "font": "Inter-SemiBold.otf"
+  },
+  {
+   "t": "entre a Global e a Ulisses TV",
+   "y": 1120,
+   "size": 52,
+   "font": "Inter-Medium.otf",
+   "c": [
+    210,
+    200,
+    235
+   ]
+  }
+ ],
+ "fecho": [
+  {
+   "t": "Mais de 10 anos",
+   "y": 560,
+   "size": 96,
+   "gold": true
+  },
+  {
+   "t": "fazendo história no Clubs.",
+   "y": 670,
+   "size": 62,
+   "font": "Inter-Bold.otf"
+  },
+  {
+   "t": "Mais de 20 mil jogadores",
+   "y": 820,
+   "size": 66,
+   "font": "Inter-Bold.otf"
+  },
+  {
+   "t": "já passaram pela Global.",
+   "y": 900,
+   "size": 62,
+   "font": "Inter-Bold.otf"
+  }
+ ],
+ "esporte": [
+  {
+   "band": [
+    1420,
+    1720
+   ]
+  },
+  {
+   "t": "Clubs tratado como",
+   "y": 1520,
+   "size": 76,
+   "font": "Inter-Bold.otf"
+  },
+  {
+   "t": "esporte de verdade.",
+   "y": 1620,
+   "size": 92,
+   "gold": true
+  }
+ ],
+ "feliz": [
+  {
+   "t": "FELIZ",
+   "y": 820,
+   "size": 150
+  },
+  {
+   "t": "2027",
+   "y": 1010,
+   "size": 260,
+   "gold": true
+  },
+  {
+   "t": "Bora fazer história de novo.",
+   "y": 1170,
+   "size": 54,
+   "font": "Inter-SemiBold.otf",
+   "c": [
+    220,
+    210,
+    240
+   ]
+  }
+ ],
+ "l_c01": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "FEVEREIRO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "Final da Master Series",
+   "y": 1710,
+   "size": 70
+  }
+ ],
+ "l_c02": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "MAIO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "eLibertadores na gamescom",
+   "y": 1710,
+   "size": 70
+  }
+ ],
+ "l_c04": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "JUNHO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "Master Series, 2ª edição",
+   "y": 1710,
+   "size": 70
+  }
+ ],
+ "l_c05": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "AGOSTO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "Final presencial: FLB x XOF",
+   "y": 1710,
+   "size": 70
+  }
+ ],
+ "l_c03": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "JUNHO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "Convocação da Seleção",
+   "y": 1710,
+   "size": 70
+  }
+ ],
+ "l_c06": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "NOVEMBRO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "Furacão na Global",
+   "y": 1710,
+   "size": 70
+  }
+ ],
+ "l_c07": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "NOVEMBRO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "Criciúma campeão",
+   "y": 1710,
+   "size": 70
+  }
+ ],
+ "l_c08": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "NOVEMBRO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "Grêmio na Global",
+   "y": 1710,
+   "size": 70
+  }
+ ],
+ "l_c09": [
+  {
+   "band": [
+    1560,
+    1800
+   ]
+  },
+  {
+   "t": "DEZEMBRO",
+   "y": 1620,
+   "size": 44,
+   "font": "Inter-Bold.otf",
+   "c": [
+    232,
+    176,
+    60
+   ]
+  },
+  {
+   "t": "Máquina campeã da Division Pro",
+   "y": 1710,
+   "size": 70
+  }
+ ]
+}
