@@ -1,5 +1,8 @@
 import subprocess, os, sys
-W,H,FPS=1080,1920,30
+K4='4k' in sys.argv
+W,H,FPS=(2160,3840,30) if K4 else (1080,1920,30)
+TXT='txt4k/' if K4 else 'txt/'
+OUTF='retrospectiva_4k.mp4' if K4 else OUTF
 ENC=['-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-r',str(FPS),'-an']
 segs=[]
 def run(args):
@@ -23,7 +26,7 @@ def clip(name,src,ss,dur,txt=None,dark=0.0,zoom=False,freeze=False,glitch_in=Fal
     chain+=",fps=30,format=yuv420p,setsar=1"
     args=inp[:]
     if txt:
-        args+=['-loop','1','-t',str(dur),'-i','txt/'+txt+'.png']
+        args+=['-loop','1','-t',str(dur),'-i',TXT+txt+'.png']
         chain+="[v0];[1:v]format=rgba,fade=in:st=0:d=0.15:alpha=1[t];[v0][t]overlay=0:'max(0,50-t*500)'"
     chain+=f",trim=duration={dur}[out]"
     run(args+['-filter_complex',chain,'-map','[out]']+ENC+[f'seg/{name}.mp4'])
@@ -33,11 +36,11 @@ def card(name,dur,txts,bgsrc=None):
         inp,f=vsrc(bgsrc[0],bgsrc[1],dur)
         args=inp; chain=f"[0:v]{f},gblur=sigma=28,eq=brightness=-0.32:saturation=0.8,fps=30"
     else:
-        args=['-loop','1','-t',str(dur),'-i','src/bg.png']; chain="[0:v]fps=30,noise=alls=6:allf=t"
+        args=['-loop','1','-t',str(dur),'-i',('src/bg4k.png' if K4 else 'src/bg.png')]; chain="[0:v]fps=30,noise=alls=6:allf=t"
     chain+=",format=yuv420p,setsar=1[v0]"
     last='v0'
     for i,t in enumerate(txts):
-        args+=['-loop','1','-t',str(dur),'-i','txt/'+t+'.png']
+        args+=['-loop','1','-t',str(dur),'-i',TXT+t+'.png']
         chain+=f";[{i+1}:v]format=rgba,fade=in:st={0.05+0.12*i}:d=0.18:alpha=1[t{i}];[{last}][t{i}]overlay=0:'max(0,60-(t-{0.05+0.12*i})*600)'[v{i+1}]"
         last=f'v{i+1}'
     chain+=f";[{last}]eq=brightness=0.25:enable='lt(t,0.05)'[fl];[fl]trim=duration={dur}[out]"
@@ -57,13 +60,13 @@ def live(name,code,dur,label,txt=None):
         for o in tmp: fl.write(f"file '{os.path.basename(o)}'\n")
     run(['-f','concat','-safe','0','-i',f'seg/{name}_l.txt','-c','copy',f'seg/{name}_raw.mp4'])
     if txt:
-        run(['-i',f'seg/{name}_raw.mp4','-loop','1','-t',str(dur),'-i','txt/'+txt+'.png','-filter_complex',
+        run(['-i',f'seg/{name}_raw.mp4','-loop','1','-t',str(dur),'-i',TXT+txt+'.png','-filter_complex',
              f"[1:v]format=rgba,fade=in:st=0:d=0.15:alpha=1[t];[0:v][t]overlay=0:'max(0,50-t*500)',trim=duration={dur}[out]",'-map','[out]']+ENC+[f'seg/{name}.mp4'])
     else: os.replace(f'seg/{name}_raw.mp4',f'seg/{name}.mp4')
     segs.append(name)
 def placeholder(name,dur,label):
     run(['-f','lavfi','-i',f'color=c=0x140826:s={W}x{H}:d={dur}:r={FPS}','-vf',
-         f"drawtext=fontfile=/usr/share/fonts/opentype/inter/Inter-Bold.otf:text='{label}':fontcolor=0xE8B03C:fontsize=54:x=(w-tw)/2:y=(h-th)/2,format=yuv420p"]+ENC+[f'seg/{name}.mp4'])
+         f"drawtext=fontfile=/usr/share/fonts/opentype/inter/Inter-Bold.otf:text='{label}':fontcolor=0xE8B03C:fontsize=54*(2 if K4 else 1):x=(w-tw)/2:y=(h-th)/2,format=yuv420p"]+ENC+[f'seg/{name}.mp4'])
     segs.append(name)
 def black(name,dur):
     run(['-f','lavfi','-i',f'color=c=black:s={W}x{H}:d={dur}:r={FPS}','-vf','format=yuv420p']+ENC+[f'seg/{name}.mp4']); segs.append(name)
@@ -109,5 +112,5 @@ card('e06_fecho',4.0,['fecho','logos_fecho'])
 card('e07_feliz',4.0,['feliz','logos_cover'])
 with open('seg/list.txt','w') as f:
     for s in segs: f.write(f"file '{s}.mp4'\n")
-run(['-f','concat','-safe','0','-i','seg/list.txt','-c','copy','preview_draft.mp4'])
+run(['-f','concat','-safe','0','-i','seg/list.txt','-c','copy',OUTF])
 print('ok', len(segs))
