@@ -54,7 +54,7 @@ def live(name,code,dur,label,txt=None):
     for k,p in enumerate(parts):
         o=f'seg/{name}_{k}.mp4'
         f=(f"split[a][b];[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},gblur=sigma=30,eq=brightness=-0.3[bgv];"
-           f"[b]scale=-2:{int(H*0.5)},crop=min(iw\\,{W}):ih[fg];[bgv][fg]overlay=(W-w)/2:(H-h)/2-120,fps=30,format=yuv420p,setsar=1")
+           f"[b]scale={W}:-2[fg];[bgv][fg]overlay=(W-w)/2:(H-h)/2-120,fps=30,format=yuv420p,setsar=1")
         run(['-ss','0','-t',f'{per:.2f}','-i',p,'-filter_complex',f"[0:v]{f}[out]",'-map','[out]']+ENC+[o]); tmp.append(o)
     with open(f'seg/{name}_l.txt','w') as fl:
         for o in tmp: fl.write(f"file '{os.path.basename(o)}'\n")
