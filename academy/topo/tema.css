@@ -18,3 +18,6 @@ html.ga-std [data-testid="siteMembersDialogLayout"]>*{background-color:transpare
 html.ga-std [data-testid="siteMembersDialogLayout"] h2{font-family:Teko,sans-serif!important;font-size:52px!important;text-transform:uppercase;color:#fff!important}
 html.ga-std [data-testid="siteMembersDialogLayout"] button{color:#17d9ff}
 html.ga-std [data-testid="siteMembersDialogLayout"] .wixui-button{background:linear-gradient(110deg,#ffd66b,#ffb21a)!important;border-radius:12px!important}html.ga-std [data-testid="siteMembersDialogLayout"] .wixui-button *{color:#2a1600!important;font-weight:800!important}
+html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"] h2,html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"] h2 *{font-size:24px!important;line-height:1.25!important}
+html.ga-std #PAGES_CONTAINER .is-mobile .blog-header-background-color *,html.ga-std #PAGES_CONTAINER [data-hook*="mobile-header"] *,html.ga-std #PAGES_CONTAINER .is-mobile select{color:#ffe7a3!important;font-family:Barlow,sans-serif!important;font-weight:700!important}
+html.ga-std #PAGES_CONTAINER .is-mobile [class*="header"]{background:rgba(26,15,68,.55)!important}
