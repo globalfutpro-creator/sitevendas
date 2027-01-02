@@ -1,25 +1,8 @@
-<style id="ga-std-css">
-html.ga-std,html.ga-std body{background:#1a0f44!important}
-html.ga-std body{background:radial-gradient(1200px 700px at 50% 0,rgba(155,48,255,.5),transparent 62%),linear-gradient(180deg,#2a1670 0,#1d1050 45%,#241463 100%) #1a0f44!important}
-html.ga-std #ga-topo{position:sticky;top:0;z-index:9990;display:block;min-height:64px}
-html.ga-std #ga-rodape{display:block}
-html.ga-std #SITE_FOOTER,html.ga-std #SITE_HEADER-placeholder{display:none!important}
-html.ga-std #SITE_HEADER{display:none!important}
-html.ga-std #SITE_CONTAINER,html.ga-std #site-root,html.ga-std #masterPage,html.ga-std #PAGES_CONTAINER,html.ga-std #SITE_PAGES,html.ga-std #BACKGROUND_GROUP{background:transparent!important}
-html.ga-std #PAGES_CONTAINER [data-hook="bgLayers"],html.ga-std #BACKGROUND_GROUP,html.ga-std [id^="pageBackground"]{display:none!important}
-html.ga-std #PAGES_CONTAINER h1,html.ga-std #PAGES_CONTAINER h1 *,html.ga-std #PAGES_CONTAINER h2,html.ga-std #PAGES_CONTAINER h2 *{font-family:Teko,'Arial Narrow',sans-serif!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.01em!important;line-height:1.02!important}
-html.ga-std #PAGES_CONTAINER h1{color:#fff!important;text-shadow:0 0 22px rgba(155,48,255,.7)}
-html.ga-std #PAGES_CONTAINER p,html.ga-std #PAGES_CONTAINER li,html.ga-std #PAGES_CONTAINER label,html.ga-std #PAGES_CONTAINER input,html.ga-std #PAGES_CONTAINER textarea{font-family:Barlow,system-ui,sans-serif!important}
-html.ga-std .wixui-text-input__input,html.ga-std .wixui-text-box__input,html.ga-std #PAGES_CONTAINER form input:not([type=checkbox]):not([type=radio]),html.ga-std #PAGES_CONTAINER form textarea{background:rgba(26,15,68,.75)!important;border:1px solid rgba(23,217,255,.5)!important;color:#fff!important;border-radius:10px!important}
-html.ga-std #PAGES_CONTAINER .wixui-button{background:linear-gradient(110deg,#ffd66b,#ffb21a 45%,#fff1c2 52%,#ffb21a 62%,#ffd66b)!important;border:0!important;border-radius:12px!important}
-html.ga-std #PAGES_CONTAINER .wixui-button *{color:#2a1600!important;font-family:Barlow,sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.04em}
-html.ga-std .blog-post-homepage-link-hashtag-hover-color,html.ga-std #PAGES_CONTAINER [data-hook="post-list"] article,html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"]{border-radius:18px!important}
-html.ga-std #PAGES_CONTAINER article{background:linear-gradient(180deg,rgba(52,25,127,.92),rgba(31,16,86,.95))!important;border:1px solid rgba(255,196,61,.5)!important;border-radius:18px!important;overflow:hidden;box-shadow:0 0 22px rgba(155,48,255,.3)}
-html.ga-std #PAGES_CONTAINER article>*,html.ga-std #PAGES_CONTAINER article>*>*{background-color:transparent!important;border-color:transparent!important}
-</style>
+<style id="ga-std-css">html.ga-std,html.ga-std body{background:#1a0f44!important}html.ga-std body{background:radial-gradient(1200px 700px at 50% 0,rgba(155,48,255,.5),transparent 62%),linear-gradient(180deg,#2a1670 0,#1d1050 45%,#241463 100%) #1a0f44!important}html.ga-std #ga-topo{position:sticky;top:0;z-index:9990;display:block;min-height:64px}html.ga-std #ga-rodape{display:block}html.ga-std #SITE_FOOTER,html.ga-std #SITE_HEADER-placeholder{display:none!important}html.ga-std #SITE_HEADER{display:none!important}html.ga-std #SITE_CONTAINER,html.ga-std #site-root,html.ga-std #masterPage,html.ga-std #PAGES_CONTAINER,html.ga-std #SITE_PAGES,html.ga-std #BACKGROUND_GROUP{background:transparent!important}html.ga-std #PAGES_CONTAINER [data-hook="bgLayers"],html.ga-std #BACKGROUND_GROUP,html.ga-std [id^="pageBackground"]{display:none!important}</style>
 <script id="ga-std">(function(){if(window.__gaStd)return;window.__gaStd=1;
 var IR={'/about-1':'/','/copy-of-home-1':'/','/programas':'/','/mentoria':'/','/groups':'/comunidade','/members':'/comunidade','/campeonatos':'https://globalproesports.com/championships'};
 var NOVAS=/^(|\/aula-gratis|\/quiz|\/about-1-1|\/eventos|\/s-projects-side-by-side|\/comunidade|\/time-de-agentes)$/,FORA=/^\/(checkout|pricing-plans\/personaliza|cart-page)/;
+if(/gatest/.test(location.search)){try{sessionStorage.gatest=1}catch(e){}}var on=true;/*TESTE*/try{on=!!sessionStorage.gatest}catch(e){on=false}if(!on)return;/*FIM*/
 function t(){if(window.self!==window.top&&/editor\.wix\.com/.test(document.referrer))return;var p=location.pathname.replace(/\/+$/,'');if(IR[p]){if(!window.__gaIr){window.__gaIr=1;location.replace(IR[p]);}return;}document.documentElement.classList.toggle('ga-std',!NOVAS.test(p)&&!FORA.test(p));}
 t();setInterval(t,200);window.addEventListener('pageshow',function(){window.__gaIr=0;});
 var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/globalfutpro-creator/sitevendas@__SHA__/academy/topo/ga-topo.js';s.async=true;document.head.appendChild(s);})();</script>
