@@ -179,7 +179,7 @@
       if (!this.u) { try { var cc = JSON.parse(localStorage.getItem('ga-comu-cache') || 'null'); if (cc && cc.feed) { this.posts = cc.feed.posts || []; this.top = cc.top || []; this.membros = cc.membros || []; this.fim = cc.feed.fim; } } catch (e) {} }
       this.render();
       // sem o código da página (pré-visualização), mostra o aviso em vez de travar
-      this.boot = setTimeout(() => { if (!this.ligado) { this.ligado = true; this.carregar(); } }, 8000);
+      this.boot = setTimeout(() => { this.ligar(); }, 8000);
     }
     attributeChangedCallback(nome, _a, v) {
       if (!v) return;
@@ -192,7 +192,7 @@
         return;
       }
       if (nome === 'sessao') {
-        this.s = d || {}; this.render();
+        this.s = d || {}; if (!this.ligado) this.ligar(); else this.render();
       } else if (nome === 'resp' && this.pend[d.id]) {
         var p = this.pend[d.id]; delete this.pend[d.id];
         d.ok ? p.ok(d.data) : p.no(new Error(d.data));
@@ -219,6 +219,8 @@
         await t;
       } catch (e) { this.falhou = true; this.render(); }
     }
+    /* se o pacote inicial falhar ou demorar, busca o mural por conta propria */
+    ligar() { if (this.ligado) return; this.ligado = true; this.membros.length || this.chamar('membros').then((x) => { this.membros = x || []; this.render(); }).catch(() => {}); this.carregar().then(() => this.completar()); }
     async completar() {
       for (var i = 0; i < 3 && !this.fim && this.aba === 'todos' && !this.perfil; i++) { if (this.puxando) return; this.puxando = true; try { await this.buscar(false); } catch (e) { i = 9; } this.puxando = false; }
     }
@@ -373,7 +375,7 @@
       if (this.io) this.io.disconnect();
       if (sent && 'IntersectionObserver' in window) {
         this.io = new IntersectionObserver((ents) => {
-          if (!ents.some((e) => e.isIntersecting) || this.puxando) return;
+          if (!ents.some((e) => e.isIntersecting) || this.puxando || !this.ligado) return;
           this.puxando = true;
           var lim = this.lim || 10;
           if (lim < this.totalItens) { this.lim = lim + 10; this.render(); this.puxando = false; }
