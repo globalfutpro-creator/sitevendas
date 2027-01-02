@@ -7,3 +7,14 @@ html.ga-std #PAGES_CONTAINER .wixui-button *{color:#2a1600!important;font-family
 html.ga-std .blog-post-homepage-link-hashtag-hover-color,html.ga-std #PAGES_CONTAINER [data-hook="post-list"] article,html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"]{border-radius:18px!important}
 html.ga-std #PAGES_CONTAINER article{background:linear-gradient(180deg,rgba(52,25,127,.92),rgba(31,16,86,.95))!important;border:1px solid rgba(255,196,61,.5)!important;border-radius:18px!important;overflow:hidden;box-shadow:0 0 22px rgba(155,48,255,.3)}
 html.ga-std #PAGES_CONTAINER article>*,html.ga-std #PAGES_CONTAINER article>*>*{background-color:transparent!important;border-color:transparent!important}
+html.ga-std #PAGES_CONTAINER .blog-background-color,html.ga-std #PAGES_CONTAINER .is-desktop.app-desktop,html.ga-std #PAGES_CONTAINER .is-mobile,html.ga-std #PAGES_CONTAINER .blog-header-background-color{background:transparent!important}
+html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"],html.ga-std #PAGES_CONTAINER .blog-card-background-color{background:linear-gradient(180deg,rgba(52,25,127,.95),rgba(31,16,86,.97))!important;border:1px solid rgba(255,196,61,.5)!important;overflow:hidden;box-shadow:0 0 22px rgba(155,48,255,.3);transition:transform .25s,box-shadow .25s}
+html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"]:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(155,48,255,.5)!important}
+html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"] h2,html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"] h2 *{font-size:27px!important;line-height:1.05!important}
+html.ga-std #PAGES_CONTAINER .button-viewer{background:linear-gradient(110deg,#ffd66b,#ffb21a)!important;border-radius:10px!important}html.ga-std #PAGES_CONTAINER .button-viewer *{color:#2a1600!important;font-weight:800!important}
+html.ga-std #PAGES_CONTAINER a[href^="mailto:"]{font-size:16px!important;white-space:nowrap}
+html.ga-std [data-testid="siteMembersDialogLayout"]{background:radial-gradient(900px 600px at 50% 20%,rgba(155,48,255,.55),transparent 65%),linear-gradient(180deg,#2a1670,#1a0f44)!important}
+html.ga-std [data-testid="siteMembersDialogLayout"]>*{background-color:transparent!important}
+html.ga-std [data-testid="siteMembersDialogLayout"] h2{font-family:Teko,sans-serif!important;font-size:52px!important;text-transform:uppercase;color:#fff!important}
+html.ga-std [data-testid="siteMembersDialogLayout"] button{color:#17d9ff}
+html.ga-std [data-testid="siteMembersDialogLayout"] .wixui-button{background:linear-gradient(110deg,#ffd66b,#ffb21a)!important;border-radius:12px!important}html.ga-std [data-testid="siteMembersDialogLayout"] .wixui-button *{color:#2a1600!important;font-weight:800!important}
