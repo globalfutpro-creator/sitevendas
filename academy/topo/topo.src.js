@@ -25,11 +25,15 @@
     return e;
   }
   function montar() {
+    /* nas telas de aula e do aluno so entram topo, rodape e fundo: o conteudo da aula nao muda */
+    var aula = /^\/(account|profile|challenge|group|program|participant|members-area)/.test(location.pathname);
+    document.documentElement.classList.toggle('ga-tema', !fora() && !aula);
     var t = document.getElementById('ga-topo'), f = document.getElementById('ga-rodape');
     if (fora()) { if (t) t.remove(); if (f) f.remove(); return; }
     var c = document.getElementById('SITE_CONTAINER'); if (!c || !document.body) return;
     fontes(); tema();
     if (!t) document.body.insertBefore(peca('ga-topo', TOP), document.body.firstChild);
+    document.getElementById('ga-topo').style.position = aula ? 'static' : '';
     var sr = document.getElementById('ga-topo').shadowRoot, sair = sr.querySelectorAll('.ga-sair');
     if (membro() && !sair.length) {
       [['.ga-menu', 'ga-ml ga-sair'], ['.ga-drop', 'ga-dl ga-sair']].forEach(function (x) {

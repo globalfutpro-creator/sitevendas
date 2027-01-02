@@ -1,23 +1,23 @@
-html.ga-std #PAGES_CONTAINER h1,html.ga-std #PAGES_CONTAINER h1 *,html.ga-std #PAGES_CONTAINER h2,html.ga-std #PAGES_CONTAINER h2 *{font-family:Teko,'Arial Narrow',sans-serif!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.01em!important;line-height:1.02!important}
-html.ga-std #PAGES_CONTAINER h1{color:#fff!important;text-shadow:0 0 22px rgba(155,48,255,.7)}
-html.ga-std #PAGES_CONTAINER p,html.ga-std #PAGES_CONTAINER li,html.ga-std #PAGES_CONTAINER label,html.ga-std #PAGES_CONTAINER input,html.ga-std #PAGES_CONTAINER textarea{font-family:Barlow,system-ui,sans-serif!important}
-html.ga-std .wixui-text-input__input,html.ga-std .wixui-text-box__input,html.ga-std #PAGES_CONTAINER form input:not([type=checkbox]):not([type=radio]),html.ga-std #PAGES_CONTAINER form textarea{background:rgba(26,15,68,.75)!important;border:1px solid rgba(23,217,255,.5)!important;color:#fff!important;border-radius:10px!important}
-html.ga-std #PAGES_CONTAINER .wixui-button{background:linear-gradient(110deg,#ffd66b,#ffb21a 45%,#fff1c2 52%,#ffb21a 62%,#ffd66b)!important;border:0!important;border-radius:12px!important}
-html.ga-std #PAGES_CONTAINER .wixui-button *{color:#2a1600!important;font-family:Barlow,sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.04em}
-html.ga-std .blog-post-homepage-link-hashtag-hover-color,html.ga-std #PAGES_CONTAINER [data-hook="post-list"] article,html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"]{border-radius:18px!important}
-html.ga-std #PAGES_CONTAINER article{background:linear-gradient(180deg,rgba(52,25,127,.92),rgba(31,16,86,.95))!important;border:1px solid rgba(255,196,61,.5)!important;border-radius:18px!important;overflow:hidden;box-shadow:0 0 22px rgba(155,48,255,.3)}
-html.ga-std #PAGES_CONTAINER article>*,html.ga-std #PAGES_CONTAINER article>*>*{background-color:transparent!important;border-color:transparent!important}
-html.ga-std #PAGES_CONTAINER .blog-background-color,html.ga-std #PAGES_CONTAINER .is-desktop.app-desktop,html.ga-std #PAGES_CONTAINER .is-mobile,html.ga-std #PAGES_CONTAINER .blog-header-background-color{background:transparent!important}
-html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"],html.ga-std #PAGES_CONTAINER .blog-card-background-color{background:linear-gradient(180deg,rgba(52,25,127,.95),rgba(31,16,86,.97))!important;border:1px solid rgba(255,196,61,.5)!important;overflow:hidden;box-shadow:0 0 22px rgba(155,48,255,.3);transition:transform .25s,box-shadow .25s}
-html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"]:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(155,48,255,.5)!important}
-html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"] h2,html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"] h2 *{font-size:27px!important;line-height:1.05!important}
-html.ga-std #PAGES_CONTAINER .button-viewer{background:linear-gradient(110deg,#ffd66b,#ffb21a)!important;border-radius:10px!important}html.ga-std #PAGES_CONTAINER .button-viewer *{color:#2a1600!important;font-weight:800!important}
-html.ga-std #PAGES_CONTAINER a[href^="mailto:"]{font-size:16px!important;white-space:nowrap}
+html.ga-tema #PAGES_CONTAINER h1,html.ga-tema #PAGES_CONTAINER h1 *,html.ga-tema #PAGES_CONTAINER h2,html.ga-tema #PAGES_CONTAINER h2 *{font-family:Teko,'Arial Narrow',sans-serif!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.01em!important;line-height:1.02!important}
+html.ga-tema #PAGES_CONTAINER h1{color:#fff!important;text-shadow:0 0 22px rgba(155,48,255,.7)}
+html.ga-tema #PAGES_CONTAINER p,html.ga-tema #PAGES_CONTAINER li,html.ga-tema #PAGES_CONTAINER label,html.ga-tema #PAGES_CONTAINER input,html.ga-tema #PAGES_CONTAINER textarea{font-family:Barlow,system-ui,sans-serif!important}
+html.ga-tema .wixui-text-input__input,html.ga-tema .wixui-text-box__input,html.ga-tema #PAGES_CONTAINER form input:not([type=checkbox]):not([type=radio]),html.ga-tema #PAGES_CONTAINER form textarea{background:rgba(26,15,68,.75)!important;border:1px solid rgba(23,217,255,.5)!important;color:#fff!important;border-radius:10px!important}
+html.ga-tema #PAGES_CONTAINER .wixui-button{background:linear-gradient(110deg,#ffd66b,#ffb21a 45%,#fff1c2 52%,#ffb21a 62%,#ffd66b)!important;border:0!important;border-radius:12px!important}
+html.ga-tema #PAGES_CONTAINER .wixui-button *{color:#2a1600!important;font-family:Barlow,sans-serif!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.04em}
+html.ga-tema .blog-post-homepage-link-hashtag-hover-color,html.ga-tema #PAGES_CONTAINER [data-hook="post-list"] article,html.ga-tema #PAGES_CONTAINER [data-hook="post-list-item"]{border-radius:18px!important}
+html.ga-tema #PAGES_CONTAINER article{background:linear-gradient(180deg,rgba(52,25,127,.92),rgba(31,16,86,.95))!important;border:1px solid rgba(255,196,61,.5)!important;border-radius:18px!important;overflow:hidden;box-shadow:0 0 22px rgba(155,48,255,.3)}
+html.ga-tema #PAGES_CONTAINER article>*,html.ga-tema #PAGES_CONTAINER article>*>*{background-color:transparent!important;border-color:transparent!important}
+html.ga-tema #PAGES_CONTAINER .blog-background-color,html.ga-tema #PAGES_CONTAINER .is-desktop.app-desktop,html.ga-tema #PAGES_CONTAINER .is-mobile,html.ga-tema #PAGES_CONTAINER .blog-header-background-color{background:transparent!important}
+html.ga-tema #PAGES_CONTAINER [data-hook="post-list-item"],html.ga-tema #PAGES_CONTAINER .blog-card-background-color{background:linear-gradient(180deg,rgba(52,25,127,.95),rgba(31,16,86,.97))!important;border:1px solid rgba(255,196,61,.5)!important;overflow:hidden;box-shadow:0 0 22px rgba(155,48,255,.3);transition:transform .25s,box-shadow .25s}
+html.ga-tema #PAGES_CONTAINER [data-hook="post-list-item"]:hover{transform:translateY(-4px);box-shadow:0 14px 40px rgba(155,48,255,.5)!important}
+html.ga-tema #PAGES_CONTAINER [data-hook="post-list-item"] h2,html.ga-tema #PAGES_CONTAINER [data-hook="post-list-item"] h2 *{font-size:27px!important;line-height:1.05!important}
+html.ga-tema #PAGES_CONTAINER .button-viewer{background:linear-gradient(110deg,#ffd66b,#ffb21a)!important;border-radius:10px!important}html.ga-tema #PAGES_CONTAINER .button-viewer *{color:#2a1600!important;font-weight:800!important}
+html.ga-tema #PAGES_CONTAINER a[href^="mailto:"]{font-size:16px!important;white-space:nowrap}
 html.ga-std [data-testid="siteMembersDialogLayout"]{background:radial-gradient(900px 600px at 50% 20%,rgba(155,48,255,.55),transparent 65%),linear-gradient(180deg,#2a1670,#1a0f44)!important}
 html.ga-std [data-testid="siteMembersDialogLayout"]>*{background-color:transparent!important}
 html.ga-std [data-testid="siteMembersDialogLayout"] h2{font-family:Teko,sans-serif!important;font-size:52px!important;text-transform:uppercase;color:#fff!important}
 html.ga-std [data-testid="siteMembersDialogLayout"] button{color:#17d9ff}
 html.ga-std [data-testid="siteMembersDialogLayout"] .wixui-button{background:linear-gradient(110deg,#ffd66b,#ffb21a)!important;border-radius:12px!important}html.ga-std [data-testid="siteMembersDialogLayout"] .wixui-button *{color:#2a1600!important;font-weight:800!important}
-html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"] h2,html.ga-std #PAGES_CONTAINER [data-hook="post-list-item"] h2 *{font-size:24px!important;line-height:1.25!important}
-html.ga-std #PAGES_CONTAINER .is-mobile .blog-header-background-color *,html.ga-std #PAGES_CONTAINER [data-hook*="mobile-header"] *,html.ga-std #PAGES_CONTAINER .is-mobile select{color:#ffe7a3!important;font-family:Barlow,sans-serif!important;font-weight:700!important}
-html.ga-std #PAGES_CONTAINER .is-mobile [class*="header"]{background:rgba(26,15,68,.55)!important}
+html.ga-tema #PAGES_CONTAINER [data-hook="post-list-item"] h2,html.ga-tema #PAGES_CONTAINER [data-hook="post-list-item"] h2 *{font-size:24px!important;line-height:1.25!important}
+html.ga-tema #PAGES_CONTAINER .blog-button-background-color *,html.ga-tema #PAGES_CONTAINER [data-hook*="mobile-header"] *,html.ga-tema #PAGES_CONTAINER .is-mobile select{color:#ffe7a3!important;font-family:Barlow,sans-serif!important;font-weight:700!important}
+html.ga-tema #PAGES_CONTAINER .blog-button-background-color{background:rgba(26,15,68,.55)!important}
