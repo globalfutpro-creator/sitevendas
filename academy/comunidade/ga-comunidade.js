@@ -5,6 +5,12 @@
   if (customElements.get('ga-comunidade')) return;
   var IMG = 'https://cdn.jsdelivr.net/gh/globalfutpro-creator/sitevendas@18e97ce3a028a0aecedebded63469e07687417b4/academy/img/';
   var ABAS = [['todos', 'Feed'], ['alta', 'Em alta'], ['narracao', 'Narração'], ['edicao', 'Edição'], ['artes', 'Artes'], ['jogo', 'Jogo']];
+  /* pergunta do dia: muda sozinha, uma por dia */
+  var PERGUNTAS = ['Qual foi o gol mais bonito que você já fez no jogo?', 'Qual narração até hoje te arrepia?', 'Se você pudesse jogar ao lado de um craque, quem seria?', 'Qual foi a virada mais louca que você já viveu?', 'Conta aí: qual profissão dos games você quer seguir?', 'Qual jogo marcou a sua infância?', 'Qual é o seu time do coração e por quê?', 'Mostra o seu setup: como é o seu canto de jogo?', 'Qual foi a defesa mais absurda que você já viu?', 'O que te faz travar na hora de gravar um vídeo?', 'Qual bordão você usaria se fosse narrador?', 'Qual é a sua posição favorita em campo?', 'Qual criador de conteúdo te inspira hoje?', 'Qual é a sua meta nos games para este ano?'];
+  /* mensagem de chegada: cada pessoa tem a sua, sempre a mesma para ela */
+  var CHEGADAS = ['chegou na comunidade. Abre espaço!', 'acabou de entrar em campo', 'vestiu a camisa da Global Academy', 'deu start na jornada por aqui', 'entrou para o time. Bora jogar junto!', 'apertou o play na comunidade', 'chegou chegando. Manda um salve!', 'é o novo reforço da galera', 'pediu a bola e entrou no jogo', 'conectou o controle e já está on', 'subiu o túnel e pisou no gramado', 'fez check-in na comunidade', 'chegou para somar. Dá as boas-vindas!', 'desbloqueou a comunidade'];
+  function chegada(id) { var h = 7; id = String(id || ''); for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0; return h; }
+  function perguntaHoje() { return PERGUNTAS[Math.floor((Date.now() - 108e5) / 864e5) % PERGUNTAS.length]; }
   var LIM = { imagemMB: 10, videoMB: 100, videoSeg: 90 };
   var ERROS = { ENTRAR: 'Entre na sua conta para continuar.', SO_ALUNOS: 'Só alunos da Global Academy podem fazer isso.', HANDLE_USADO: 'Esse @ já está em uso.', VAZIO: 'Escreva alguma coisa.', SEM_MIDIA: 'Escreva algo ou escolha um vídeo ou uma imagem.', FORMATO: 'Formato não aceito. Use MP4, JPG, PNG ou WEBP.' };
   if (!document.getElementById('ga-comu-fonts')) {
@@ -76,7 +82,7 @@
     '@media(min-width:1000px){.fab,.dock{display:none}}',
     '.compose{display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer}.compose .tx{flex:1;color:#9f8ad8}',
     '.card{padding:18px}.card h3{margin:0 0 8px;font:700 30px/0.95 Teko;text-transform:uppercase}',
-    '.who{display:flex;align-items:center;gap:10px;padding:7px 0}.who .nm{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left}.who b{display:block;font-size:14px}.who small{color:#17d9ff;font-weight:700;font-size:12px}',
+    '.who{display:flex;align-items:center;gap:10px;padding:7px 0}.who .nm{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left}.who b{display:block;font-size:14px}.who small{color:#17d9ff;font-weight:700;font-size:12px}.who b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pos{flex:none;width:22px;text-align:center;font:700 22px/1 Teko,sans-serif;font-style:normal;color:#b9a6ef}.pos.p1{color:#ffc43d}.pos.p2{color:#dfe6f5}.pos.p3{color:#e59a5b}.qs{flex:none;text-align:center;font-size:11px;font-weight:700;color:#cdb8ff;line-height:1.1}.who .qs b{font:700 22px/1 Teko,sans-serif;color:#ffc43d}',
     '.more{display:block;margin:4px auto 0;background:none;border:1px solid rgba(185,140,255,.4);border-radius:999px;padding:10px 20px;font:800 13px Barlow;letter-spacing:.06em;text-transform:uppercase;color:#cdb8ff}',
     '.empty{padding:40px 20px;text-align:center;color:#cdb8ff}',
     '.pf .capa{height:150px;background:#1f1056 center/cover;border-radius:20px 20px 0 0;position:relative}',
@@ -125,8 +131,15 @@
     '.hst{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hst .btn{min-height:46px}',
     '.shine{position:relative;overflow:hidden}.shine:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:brilha 3.2s ease-in-out infinite}',
     '@keyframes brilha{0%,60%{left:-60%}100%{left:130%}}',
-    '.jn{position:relative}.jn:before{content:"";position:absolute;left:-17px;top:20px;width:8px;height:8px;border-radius:50%;background:#17d9ff;box-shadow:0 0 10px #17d9ff}',
+    '.jn{position:relative}.jn:before{display:none;content:"";position:absolute;left:-17px;top:20px;width:8px;height:8px;border-radius:50%;background:#17d9ff;box-shadow:0 0 10px #17d9ff}',
     '.jni{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:rgba(10,4,40,.38);border:1px dashed rgba(23,217,255,.35)}.jni .nm{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;font-size:14px;color:#e9dcff}.jni b{color:#fff}.jni small{display:block;color:#17d9ff;font-weight:700;font-size:12px}',
+    '.hin{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:18px 18px 16px}.hero{margin-bottom:12px}.hero .kick{margin-bottom:6px}.hero h1{font-size:clamp(32px,9vw,44px)!important;line-height:.9}.hero .hchips{margin:10px 0 0}.hero .hchips span{padding:5px 10px}.hero .hchips b{font-size:20px}@media(min-width:700px){.hin{flex-wrap:nowrap}.hl{min-width:0}.hin .btn{flex:none}}',
+    '.ords{display:flex;gap:8px;margin:14px 0 12px}.ords button{flex:1;min-height:42px;border-radius:12px;border:1px solid rgba(185,140,255,.35);background:rgba(26,15,68,.6);font:800 13px Barlow,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#cdb8ff}.ords .on{border-color:#ffc43d;color:#ffc43d;background:rgba(255,196,61,.12);box-shadow:0 0 16px rgba(255,196,61,.25)}',
+    '.selo{display:inline-block;margin:12px 0 0 14px;padding:5px 11px;border-radius:999px;font:800 11px Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#2a1600;background:linear-gradient(180deg,#ffe08a,#ffb21a);box-shadow:0 0 14px rgba(255,196,61,.5)}',
+    '.bls{display:flex;flex-direction:column;gap:8px;padding:6px 14px 10px}.bl{display:flex;gap:8px;align-items:flex-start}.bt{min-width:0;padding:8px 12px;border-radius:4px 16px 16px 16px;background:rgba(10,4,40,.5);font-size:14px;line-height:1.4;color:#e9dcff;cursor:pointer;word-break:break-word}.bt b{display:block;font-size:13px;color:#fff}',
+    '.esc{display:flex;gap:8px;align-items:center;padding:4px 14px 14px}.esc button{flex:1;text-align:left;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(185,140,255,.35);background:rgba(10,4,40,.4);color:#b9a6ef;font:600 14px Barlow,sans-serif}.esc button:hover{border-color:#17d9ff;color:#fff}',
+    '.nv{padding:16px 0 16px 16px;overflow:hidden}.nvh{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}.nvh h4{margin:0;font:700 26px/1 Teko,sans-serif;text-transform:uppercase}.nvh span{font-size:13px;color:#cdb8ff}.nvl{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding-right:16px}.nvl::-webkit-scrollbar{display:none}.nvc{flex:none;width:126px;padding:14px 8px;border-radius:16px;background:rgba(10,4,40,.42);border:1px solid rgba(185,140,255,.25);display:flex;flex-direction:column;align-items:center;gap:10px}.nvp{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;background:none;border:0;padding:0}.nvp b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;margin-top:4px}.nvp small{font-size:12px;color:#17d9ff;font-weight:700}.nvc .seg{margin:0}@media(min-width:1000px){.nv.mob{display:none}}',
+    '.perg{position:relative;overflow:hidden;padding:24px 20px 22px;border-radius:20px;text-align:center;background:linear-gradient(135deg,#c2188f,#7a22e0 55%,#1489c9);box-shadow:0 14px 40px rgba(155,48,255,.45)}.perg span{font:800 12px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffe7a3}.perg h3{margin:8px auto 16px;max-width:420px;font:700 34px/1 Teko,sans-serif;text-transform:uppercase;text-wrap:balance}.perg .btn{min-width:170px}',
     '.seg.sm{padding:5px 10px;font-size:11px}',
     '.sent{opacity:.7}.fimtl{text-align:center;color:#9f8ad8;font-size:13px;padding:10px 0 4px}',
     '.voltar{margin:0 0 12px}',
@@ -173,7 +186,7 @@
       var d; try { d = JSON.parse(v); } catch (e) { return; }
       if (nome === 'inicio') {
         this.ligado = true; this.s = d.sessao || this.s; this.top = d.top || []; this.membros = d.membros || this.membros;
-        if (!this.u) { this.posts = d.feed.posts; this.fim = d.feed.fim; this.carregando = false; this.render(); }
+        if (!this.u) { this.posts = d.feed.posts; this.fim = d.feed.fim; this.carregando = false; this.render(); this.completar(); }
         else this.carregar();
         try { localStorage.setItem('ga-comu-cache', JSON.stringify({ feed: d.feed, top: d.top, membros: d.membros })); } catch (e) {}
         return;
@@ -206,6 +219,9 @@
         await t;
       } catch (e) { this.falhou = true; this.render(); }
     }
+    async completar() {
+      for (var i = 0; i < 3 && !this.fim && this.aba === 'todos' && !this.perfil; i++) { if (this.puxando) return; this.puxando = true; try { await this.buscar(false); } catch (e) { i = 9; } this.puxando = false; }
+    }
     async buscar(zera) {
       this.carregando = true; this.render();
       var ul = this.posts[this.posts.length - 1]; var antes = !zera && ul ? (ul.quando || ul._createdDate) : null;
@@ -227,20 +243,21 @@
     }
     tagDe(p) { return p && p.professor ? '<span class="tag prof">Professor</span>' : '<span class="tag">Aluno</span>'; }
     midia(p, grid) {
-      if (p.tipo === 'texto' || !p.midia) { var t = esc(p.legenda || ''); return '<div class="txt' + (t.length < 90 ? ' big' : '') + '">' + (grid ? t.slice(0, 80) : t) + '</div>'; }
+      if (p.tipo === 'texto' || !p.midia) { var t = esc(p.tipo === 'entrada' ? ((p.autor && (p.autor.nome || p.autor.handle)) || 'Aluno') + ' ' + this.frase(p.autorId) : p.legenda || ''); return '<div class="txt' + (t.length < 90 ? ' big' : '') + '">' + (grid ? t.slice(0, 80) : t) + '</div>'; }
       var u = esc(p.midia);
       if (p.tipo === 'video') return '<video src="' + u + '#t=0.5" ' + (grid ? 'muted playsinline preload="metadata"' : 'controls playsinline preload="metadata"') + '></video>';
       return '<img src="' + u + '" alt="" loading="lazy">';
     }
     entrada(m) {
       var meu = this.s.perfil && this.s.perfil.memberId === m.memberId;
-      return '<div class="jn"><div class="jni">' + this.av(m, 40) + '<button class="nm" data-perfil="' + esc(m.handle) + '"><b>' + esc(m.nome || m.handle) + '</b> entrou na comunidade<small>' + quando(m.entrouEm || m._createdDate) + '</small></button>' +
+      return '<div class="jn"><div class="jni">' + this.av(m, 40) + '<button class="nm" data-perfil="' + esc(m.handle) + '"><b>' + esc(m.nome || m.handle) + '</b> ' + esc(this.frase(m.memberId)) + '<small>' + quando(m.entrouEm || m._createdDate) + '</small></button>' +
         (meu ? '' : '<button class="seg sm" data-seguir="' + esc(m.memberId) + '">Seguir</button>') + '</div></div>';
     }
     cartao(p) {
       var a = p.autor || {}; var meu = this.s.perfil && this.s.perfil.memberId === p.autorId;
-      var cm = (p.ultimos || []).map((c) => '<p><b>' + esc(c.handle) + '</b> ' + esc(c.texto) + '</p>').join('');
-      return '<article class="box post" data-post="' + esc(p._id) + '">' +
+      var cm = (p.ultimos || []).map((c) => { var q = this.membros.find((m) => m.handle === c.handle) || { handle: c.handle }; var tx = String(c.texto || ''); if (tx.length > 150) tx = tx.slice(0, 150).trim() + '…'; return '<div class="bl">' + this.av(q, 30) + '<div class="bt" data-coment="' + esc(p._id) + '"><b>' + esc(q.nome || c.handle) + '</b>' + esc(tx) + '</div></div>'; }).join('');
+      var selo = this.selos && this.selos[p._id] ? '<div class="selo">' + this.selos[p._id] + '</div>' : '';
+      return '<article class="box post" data-post="' + esc(p._id) + '">' + selo +
         '<div class="ph">' + this.av(a) + '<button class="nm" data-perfil="' + esc(a.handle) + '"><b>' + esc(a.nome || a.handle || 'aluno') + '</b>' + this.tagDe(a) + '<small>@' + esc(a.handle || '') + ' · ' + quando(p.quando || p._createdDate) + '</small></button>' +
         (meu ? '' : '<button class="seg" data-seguir="' + esc(p.autorId) + '">Seguir</button>') + '</div>' +
         (p.tipo === 'texto' || !p.midia ? this.midia(p) : '<div class="media">' + this.midia(p) + '</div>') +
@@ -249,10 +266,34 @@
         '<button data-share="' + esc(p._id) + '" aria-label="Compartilhar">' + ICO.send + '</button>' +
         (this.s.admin ? '<button data-ocultar="' + esc(p._id) + '" style="margin-left:auto;font-size:12px;color:#ff8fa3">Tirar do ar</button>' : '<button data-denuncia="' + esc(p._id) + '" style="margin-left:auto;font-size:12px;color:#9f8ad8">Denunciar</button>') + '</div>' +
         (p.legenda && p.tipo !== 'texto' && p.midia ? '<div class="cap"><b>' + esc(a.handle) + '</b> ' + esc(p.legenda) + '</div>' : '') +
-        (cm ? '<div class="cm">' + cm + '</div>' : '') +
+        (cm ? '<div class="bls">' + cm + '</div>' : '') +
         (p.comentarios > 2 ? '<button class="vm" data-coment="' + esc(p._id) + '">Ver os ' + p.comentarios + ' comentários</button>' : '') +
-        (this.s.aluno ? '' : '<div class="lock">' + ICO.lock + '<span>Curtir e comentar: só alunos</span><button data-portao>Quero ser aluno</button></div>') +
+        '<div class="esc">' + (this.s.perfil ? this.av(this.s.perfil, 32) : '') + '<button ' + (this.s.aluno ? 'data-coment="' + esc(p._id) + '"' : 'data-portao') + '>' + (p.comentarios ? 'Entre na conversa…' : 'Seja o primeiro a comentar…') + '</button></div>' +
         '</article>';
+    }
+    /* distribui as frases sem repetir em quem chegou perto um do outro */
+    frase(id) {
+      if (!this.frs || this.frsN !== this.membros.length) {
+        this.frs = {}; this.frsN = this.membros.length; var ult = [];
+        this.membros.slice().sort((a, b) => new Date(a.entrouEm || a._createdDate) - new Date(b.entrouEm || b._createdDate)).forEach((m) => {
+          var k = chegada(m.memberId) % CHEGADAS.length; while (ult.indexOf(k) >= 0) k = (k + 1) % CHEGADAS.length;
+          ult.push(k); if (ult.length > 9) ult.shift(); this.frs[m.memberId] = k;
+        });
+      }
+      var n = this.frs[id]; return CHEGADAS[n == null ? chegada(id) % CHEGADAS.length : n];
+    }
+    pergunta() {
+      return '<section class="perg"><span>Pergunta do dia</span><h3>' + esc(perguntaHoje()) + '</h3><button class="btn gold shine" ' + (this.s.aluno ? 'data-postar="pergunta"' : 'data-portao') + '>Responder</button></section>';
+    }
+    seguidosMob() {
+      var l = this.ranking().slice(0, 6); if (!l.length) return '';
+      return '<section class="box nv mob"><div class="nvh"><h4 class="g">Mais seguidos</h4></div><div class="nvl">' + l.map((m, i) => '<div class="nvc"><button class="nvp" data-perfil="' + esc(m.handle) + '">' + this.av(m, 62) + '<b>' + (i + 1) + '. ' + esc(m.nome || m.handle) + '</b><small>' + num(m.seguidores) + (m.seguidores === 1 ? ' seguidor' : ' seguidores') + '</small></button></div>').join('') + '</div></section>';
+    }
+    /* ranking real: mais seguidores primeiro; empate = quem esta ha mais tempo; sem seguidor nao entra */
+    ranking() {
+      var m = {}; this.membros.concat(this.top).forEach((p) => { if (p && p.handle) { var k = p.memberId || p.handle; if (!m[k]) m[k] = p; } });
+      var t = (p) => new Date(p.entrouEm || p._createdDate || 0).getTime() || 0;
+      return Object.keys(m).map((k) => m[k]).filter((p) => (p.seguidores || 0) > 0).sort((a, b) => b.seguidores - a.seguidores || t(a) - t(b));
     }
     render() {
       if (!this.app) return;
@@ -261,29 +302,41 @@
       var tabs = ABAS.map((t) => '<button class="tab' + (this.aba === t[0] ? ' on' : '') + '" data-aba="' + t[0] + '">' + t[1] + '</button>').join('');
       var nav = ABAS.map((t) => '<button class="' + (this.aba === t[0] && !this.perfil ? 'on' : '') + '" data-aba="' + t[0] + '">' + t[1] + '</button>').join('') +
         (this.s.perfil ? '<button data-perfil="' + esc(this.s.perfil.handle) + '">Meu perfil</button>' : '');
-      var mem = this.membros.length ? this.membros : this.top;
+      var mem = (this.membros.length ? this.membros : this.top).filter((m) => m.memberId);
       var nPosts = this.posts.length;
       var hero = '<section class="hero"><div class="hbg" style="background-image:url(\'' + IMG + 'cena-arena-hd.jpg\')"></div><div class="hglow"></div>' +
-        '<div class="hin"><span class="kick"><i></i>Rede social dos alunos · Global Academy</span>' +
-        '<h1>Mural da<br><span class="g">Comunidade</span></h1>' +
-        '<p>Cortes, narrações, artes e jogadas. Mostre o seu trabalho, siga quem faz e seja visto por quem contrata.</p>' +
-        '<div class="hchips"><span><b>' + (mem.length || '…') + '</b>membros</span><span><b>' + nPosts + (this.fim ? '' : '+') + '</b>posts</span></div>' +
-        '<div class="hst"><div class="stack">' + mem.slice(0, 7).map((p) => this.av(p, 38)).join('') + '</div>' +
-        (aluno ? '<button class="btn gold shine" data-postar>+ Postar agora</button>' : '<button class="btn gold shine" data-portao>Quero participar</button>') + '</div></div></section>';
-      var quem = mem.length ? '<div class="sec"><h4>Quem está na comunidade <small>' + mem.length + '</small></h4><div class="stories">' + mem.map((p) => '<button class="st" data-perfil="' + esc(p.handle) + '">' + this.av(p, 56) + '<span>' + esc(p.nome || p.handle) + '</span></button>').join('') + '</div></div>' : '';
+        '<div class="hin"><div class="hl"><span class="kick"><i></i>Rede social dos alunos</span>' +
+        '<h1>Mural da <span class="g">Comunidade</span></h1>' +
+        '<div class="hchips"><span><b>' + (mem.length || '…') + '</b>membros</span><span><b>' + nPosts + (this.fim ? '' : '+') + '</b>posts</span></div></div>' +
+        (aluno ? '<button class="btn gold shine" data-postar>+ Postar agora</button>' : '<button class="btn gold shine" data-portao>Quero participar</button>') + '</div></section>';
+      var quem = mem.length ? '<div class="sec"><h4>Galera da comunidade <small>' + mem.length + '</small></h4><div class="stories">' + mem.map((p) => '<button class="st" data-perfil="' + esc(p.handle) + '">' + this.av(p, 56) + '<span>' + esc(p.nome || p.handle) + '</span></button>').join('') + '</div></div>' : '';
       var stories = this.top.length ? '<div class="stories">' + this.top.map((p) => '<button class="st" data-perfil="' + esc(p.handle) + '">' + this.av(p, 56) + '<span>' + esc(p.handle) + '</span></button>').join('') + '</div>' : '';
       var compose = aluno ? '<div class="box compose" data-postar>' + this.av(this.s.perfil) + '<span class="tx">Mostre o seu trabalho: corte, narração ou arte…</span>' + ICO.plus + '</div>' : '';
       var itens = this.posts.map((p) => ({ k: 'p', d: new Date(p.quando || p._createdDate).getTime(), p: p }));
-      if (this.aba === 'todos' && this.membros.length) {
-        var limite = this.fim || !this.posts.length ? 0 : Math.min.apply(null, itens.map((x) => x.d));
-        var jaEntrou = new Set(this.posts.filter((p) => p.tipo === 'entrada').map((p) => p.autorId));
-        this.membros.forEach((m) => { if (jaEntrou.has(m.memberId)) return; var d = new Date(m.entrouEm || m._createdDate).getTime(); if (d >= limite) itens.push({ k: 'j', d: d, p: m }); });
+      var todos = this.aba === 'todos' && !this.perfil, ord = this.ord || 'destaque';
+      var comPost = new Set(this.posts.filter((p) => p.tipo === 'entrada').map((p) => p.autorId));
+      var gente = this.membros.filter((m) => m.memberId && !comPost.has(m.memberId)).sort((a, b) => new Date(b.entrouEm || b._createdDate) - new Date(a.entrouEm || a._createdDate));
+      if (todos && ord === 'recentes') {
+        var ate = this.fim || !itens.length ? 0 : Math.min.apply(null, itens.map((x) => x.d));
+        gente.forEach((m) => { var d = new Date(m.entrouEm || m._createdDate).getTime(); if (d >= ate) itens.push({ k: 'j', d: d, p: m }); });
       }
-      itens.sort((a, b) => b.d - a.d);
+      var pts = (p) => (p.comentarios || 0) * 3 + (p.curtidas || 0);
+      this.selos = {};
+      if (todos) {
+        var reais = this.posts.filter((p) => p.tipo !== 'entrada');
+        var mc = reais.slice().sort((a, b) => (b.comentarios || 0) - (a.comentarios || 0) || pts(b) - pts(a))[0];
+        if (mc && mc.comentarios) this.selos[mc._id] = 'Mais comentado';
+        var ml = reais.filter((p) => p !== mc).sort((a, b) => (b.curtidas || 0) - (a.curtidas || 0) || pts(b) - pts(a))[0];
+        if (ml && ml.curtidas) this.selos[ml._id] = 'Mais curtido';
+      }
+      /* destaque: post novo (3 dias) no topo, depois os que mais renderam conversa; "chegou na comunidade" vai para o fim */
+      var novo = (x) => (Date.now() - x.d < 2592e5 && x.p.tipo !== 'entrada' ? 1 : 0), ent = (x) => (x.p.tipo === 'entrada' ? 1 : 0);
+      if (todos && ord === 'destaque') itens.sort((a, b) => novo(b) - novo(a) || ent(a) - ent(b) || (novo(a) ? b.d - a.d : pts(b.p) - pts(a.p) || b.d - a.d));
+      else if (this.aba !== 'alta') itens.sort((a, b) => b.d - a.d);
       this.totalItens = itens.length;
       var vis = itens.slice(0, this.lim || 10);
       var lista = this.falhou ? '<div class="box empty">A comunidade está sendo ligada. Volte em instantes.</div>'
-        : (vis.length ? vis.map((x) => x.k === 'p' ? this.cartao(x.p) : this.entrada(x.p)).join('') : (this.carregando || !this.ligado ? SKEL : '<div class="box empty">Ainda não tem posts aqui. ' + (aluno ? 'Seja o primeiro a postar!' : 'Os alunos começam a postar em breve.') + '</div>'));
+        : (vis.length ? vis.map((x, i) => (x.k === 'j' ? this.entrada(x.p) : this.cartao(x.p)) + (todos && i === Math.min(0, vis.length - 1) ? this.pergunta() : '') + (todos && ord === 'destaque' && i % 2 === 1 && gente.length ? this.entrada(gente.shift()) : '') + (todos && i === Math.min(4, vis.length - 1) ? this.seguidosMob() : '')).join('') : (this.carregando || !this.ligado ? SKEL : '<div class="box empty">Ainda não tem posts aqui. ' + (aluno ? 'Seja o primeiro a postar!' : 'Os alunos começam a postar em breve.') + '</div>'));
       var mais = (vis.length < itens.length || (!this.fim && this.posts.length)) ? '<div id="sent" class="sent">' + SK1 + '</div>' : (vis.length ? '<div class="fimtl">Você chegou ao começo da comunidade ✨</div>' : '');
       var centro;
       if (this.perfil) {
@@ -307,11 +360,11 @@
       } else if (!this.perfil && this.u && this.ligado && !this.carregando) {
         centro = '<div class="box empty">Perfil não encontrado. <button class="more" data-voltar>Ir para o feed</button></div>';
       } else {
-        centro = hero + quem + '<div class="tabs mob">' + tabs + '</div>' + compose + '<div class="feed tl">' + lista + '</div>' + mais;
+        centro = hero + quem + compose + '<div class="tabs mob">' + tabs + '</div>' + (todos ? '<div class="ords"><button class="' + (ord === 'destaque' ? 'on' : '') + '" data-ord="destaque">Mais comentados</button><button class="' + (ord === 'recentes' ? 'on' : '') + '" data-ord="recentes">Recentes</button></div>' : '') + '<div class="feed">' + lista + '</div>' + mais;
       }
       var lado = '<div class="side"><div style="position:sticky;top:80px"><div class="nav">' + nav + '</div>' + (aluno ? '<button class="btn gold" data-postar style="width:100%;margin-top:14px">+ Postar</button>' : '<button class="btn gold" data-portao style="width:100%;margin-top:14px">Ser aluno e postar</button>') + '</div></div>';
       var dir = '<div class="side"><div style="position:sticky;top:80px;display:flex;flex-direction:column;gap:18px">' +
-        '<div class="box card"><h3 class="g">Mais seguidos</h3>' + (this.top.slice(0, 6).map((p) => '<div class="who">' + this.av(p, 38) + '<button class="nm" data-perfil="' + esc(p.handle) + '"><b>' + esc(p.handle) + '</b><small>' + esc(p.area || (p.professor ? 'Professor' : 'Aluno')) + ' · ' + num(p.seguidores) + '</small></button></div>').join('') || '<p style="color:#cdb8ff;margin:0">Em breve.</p>') + '</div>' +
+        '<div class="box card"><h3 class="g">Mais seguidos</h3>' + (this.ranking().slice(0, 6).map((p, i) => '<div class="who"><em class="pos' + (i < 3 ? ' p' + (i + 1) : '') + '">' + (i + 1) + '</em>' + this.av(p, 38) + '<button class="nm" data-perfil="' + esc(p.handle) + '"><b>' + esc(p.handle) + '</b><small>' + esc(p.area || (p.professor ? 'Professor' : 'Aluno')) + '</small></button><span class="qs"><b>' + num(p.seguidores) + '</b>' + (p.seguidores === 1 ? 'seguidor' : 'seguidores') + '</span></div>').join('') || '<p style="color:#cdb8ff;margin:0">Siga alguém para abrir o ranking.</p>') + '</div>' +
         '<div class="box card" style="font-size:14px;line-height:1.6;color:#cdb8ff"><b style="color:#fff">Regras da comunidade</b><br>Respeito sempre · Sem propaganda · Denuncie o que estiver errado</div></div></div>';
       var dock = aluno ? '<button class="btn gold fab" data-postar aria-label="Postar">' + ICO.plus + '</button>'
         : '<div class="dock"><button class="btn gold" data-portao>' + (this.s.logado ? 'Quero ser aluno e postar' : 'Entrar e postar · ser aluno') + '</button><small>Visitante vê tudo. Postar, curtir e comentar é para alunos.</small></div>';
@@ -386,13 +439,15 @@
       if (d.seguir) {
         try {
           var s = await this.chamar('seguir', d.seguir);
+          this.membros.concat(this.top).forEach((p) => { if (p.memberId === d.seguir) p.seguidores = s.seguidores; });
           if (this.perfil && this.perfil.memberId === d.seguir) { this.perfil.sigo = s.sigo; this.perfil.seguidores = s.seguidores; this.render(); }
           else { b.textContent = s.sigo ? 'Seguindo' : 'Seguir'; b.classList.toggle('on', s.sigo); }
           if (s.sigo) this.aviso('Agora você segue esse perfil!');
         } catch (x) { this.erro(x); }
         return;
       }
-      if (d.postar != null) return this.abrirPostar();
+      if (d.ord) { this.ord = d.ord; this.render(); return; }
+      if (d.postar != null) return this.abrirPostar(d.postar === 'pergunta' ? perguntaHoje() : '');
       if (d.editar != null) return this.abrirEditar();
     }
     async abrirComentarios(postId) {
@@ -416,7 +471,7 @@
         ov.querySelector('#cl').innerHTML = lista.length ? lista.map((c) => '<p style="margin:0 0 10px"><b>' + esc(c.handle) + '</b> ' + esc(c.texto) + ' <small style="color:#9f8ad8">' + quando(c._createdDate) + '</small></p>').join('') : '<p style="color:#cdb8ff">Seja o primeiro a comentar.</p>';
       } catch (x) { ov.querySelector('#cl').innerHTML = '<p style="color:#ff8fa3">Não carregou agora.</p>'; }
     }
-    abrirPostar() {
+    abrirPostar(perg) {
       var arq = null, tipo = 'imagem';
       var ov = this.modal('<h3 class="g">Novo post</h3>' +
         '<label class="drop" id="dz"><span style="font-size:30px">＋</span><b>Vídeo ou imagem (opcional)</b><small>Vídeo até ' + LIM.videoSeg + ' s e ' + LIM.videoMB + ' MB · imagem até ' + LIM.imagemMB + ' MB</small><input type="file" accept="video/mp4,video/quicktime,video/webm,image/jpeg,image/png,image/webp" hidden id="fi"></label>' +
@@ -437,6 +492,7 @@
           this.render(); this.aviso('Post publicado! 🔥'); return true;
         } catch (x) { btn.disabled = false; btn.textContent = 'Publicar'; ms.textContent = ERROS[String(x.message)] || 'Não deu certo o envio. Tente de novo.'; return false; }
       });
+      if (perg) { var lg = ov.querySelector('#lg'); lg.value = perg + '\n\n'; ov.querySelector('#ab').value = 'geral'; lg.focus(); }
       ov.querySelector('#fi').addEventListener('change', (e) => {
         var f = e.target.files[0]; var ms = ov.querySelector('#ms'); ms.textContent = ''; if (!f) return;
         var ehVideo = /^video\//.test(f.type); var mb = f.size / 1048576;
