@@ -202,7 +202,10 @@
       var id = 'a' + (++this.seq) + '_' + Date.now();
       return new Promise((ok, no) => {
         this.pend[id] = { ok: ok, no: no };
-        this.dispatchEvent(new CustomEvent('ga-acao', { detail: { id: id, tipo: tipo, args: args }, bubbles: true, composed: true }));
+        var manda = () => this.dispatchEvent(new CustomEvent('ga-acao', { detail: { id: id, tipo: tipo, args: args }, bubbles: true, composed: true }));
+        manda();
+        /* leitura perdida antes de o site escutar: tenta de novo (escrita nunca repete) */
+        if (/^(feed|maisSeguidos|membros|perfil|comentarios)$/.test(tipo)) { var n = 0, rep = setInterval(() => { if (!this.pend[id] || ++n > 8) return clearInterval(rep); manda(); }, 2000); }
         setTimeout(() => { if (this.pend[id]) { delete this.pend[id]; no(new Error('SEM_RESPOSTA')); } }, 60000);
       });
     }
